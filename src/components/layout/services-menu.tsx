@@ -32,6 +32,7 @@ export function ServicesMenu({ services, open, onOpenChange }: {
   const [activeSlug, setActiveSlug] = useState("kitchens");
   const [visited, setVisited] = useState(false);
   const active = services.find((item) => item.slug === activeSlug) ?? services[0];
+  const prefetch = open ? undefined : false;
 
   const cancelClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -157,6 +158,7 @@ export function ServicesMenu({ services, open, onOpenChange }: {
                         <li key={slug}>
                           <Link
                             href={`/services/${slug}`}
+                            prefetch={prefetch}
                             data-service-link
                             aria-current={current ? "page" : undefined}
                             onPointerEnter={() => setActiveSlug(slug)}
@@ -185,7 +187,7 @@ export function ServicesMenu({ services, open, onOpenChange }: {
               ))}
             </div>
 
-            <Link href={`/services/${active.slug}`} onClick={() => onOpenChange(false)} className="group border-l border-rule bg-paper-warm/40 p-4" aria-label={`Explore ${active.label.toLowerCase()}`}>
+            <Link href={`/services/${active.slug}`} prefetch={prefetch} onClick={() => onOpenChange(false)} className="group border-l border-rule bg-paper-warm/40 p-4" aria-label={`Explore ${active.label.toLowerCase()}`}>
               <div className="relative aspect-[4/3] overflow-hidden border border-rule bg-paper-warm">
                 {visited && <SmartImage key={active.slug} {...active.image} loading="eager" ratio="4 / 3" sizes="320px" className="h-full w-full !rounded-none [&_img]:!opacity-100" />}
                 <span className="absolute left-0 top-0 bg-carbon/85 px-2 py-1 font-mono text-2xs uppercase tracking-[0.14em] text-accent-soft">Preview</span>
@@ -197,8 +199,8 @@ export function ServicesMenu({ services, open, onOpenChange }: {
           </div>
 
           <div className="flex items-center justify-between gap-6 border-t border-rule px-5 py-4">
-            <Link href="/services" onClick={() => onOpenChange(false)} className="inline-flex items-center gap-2 font-display text-sm hover:text-accent-deep">View all services <ArrowRight size={15} aria-hidden /></Link>
-            <Link href="/contact" onClick={() => onOpenChange(false)} className="inline-flex items-center gap-2 font-mono text-2xs uppercase tracking-[0.12em] text-ink-mute hover:text-accent-deep">Discuss your project <ArrowUpRight size={13} aria-hidden /></Link>
+            <Link href="/services" prefetch={prefetch} onClick={() => onOpenChange(false)} className="inline-flex items-center gap-2 font-display text-sm hover:text-accent-deep">View all services <ArrowRight size={15} aria-hidden /></Link>
+            <Link href="/contact" prefetch={prefetch} onClick={() => onOpenChange(false)} className="inline-flex items-center gap-2 font-mono text-2xs uppercase tracking-[0.12em] text-ink-mute hover:text-accent-deep">Discuss your project <ArrowUpRight size={13} aria-hidden /></Link>
           </div>
         </div>
       </div>

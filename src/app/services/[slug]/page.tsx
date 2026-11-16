@@ -101,6 +101,7 @@ export default async function JoineryDetailPage({ params }: Props) {
         title={page.title}
         intro={page.intro}
         image={page.image}
+        skipEntranceAnimation={page.slug === "wardrobes" || page.slug === "kitchens"}
         action={guide ? { href: "#service-quote", label: "Plan your quotation" } : undefined}
       />
 

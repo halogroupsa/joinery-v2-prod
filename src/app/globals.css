@@ -646,6 +646,16 @@ main, .c-header, .c-footer, .page-floating {
 }
 .page-mark-emblem { width: 76px; height: 76px; }
 
+/* Let the browser paint these heroes on first load without waiting for hydration. */
+body:has(main > .c-page-hero[data-skip-entrance-animation]) :is(main, .c-header, .c-footer, .page-floating, .page-mark) {
+  animation: none;
+}
+
+.c-page-hero[data-skip-entrance-animation] .img-fade-in {
+  opacity: 1;
+  transition: none;
+}
+
 body.is-page-leaving .page-mark {
   opacity: 1;
   transition: opacity 200ms cubic-bezier(0.2, 0.65, 0.3, 1);

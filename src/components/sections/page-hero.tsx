@@ -12,12 +12,16 @@ interface PageHeroProps {
   /** optional parent level for nested service pages */
   parentCrumb?: { label: string; href: string };
   action?: { label: string; href: string };
+  skipEntranceAnimation?: boolean;
 }
 
 /** Cohesive dark hero for interior pages (About, Contact). */
-export function PageHero({ eyebrow, title, intro, image, crumb, parentCrumb, action }: PageHeroProps) {
+export function PageHero({ eyebrow, title, intro, image, crumb, parentCrumb, action, skipEntranceAnimation }: PageHeroProps) {
   return (
-    <header className="c-page-hero relative overflow-hidden bg-carbon text-paper">
+    <header
+      className="c-page-hero relative overflow-hidden bg-carbon text-paper"
+      data-skip-entrance-animation={skipEntranceAnimation || undefined}
+    >
       {image && (
         <div className="absolute inset-0">
           <SmartImage

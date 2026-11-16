@@ -30,6 +30,8 @@ export function Header({ services }: { services: ServiceNavigationItem[] }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
+  // The closed drawer can still intersect Next's prefetch margin.
+  const mobilePrefetch = mobileOpen ? undefined : false;
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
@@ -297,7 +299,7 @@ export function Header({ services }: { services: ServiceNavigationItem[] }) {
             {NAV.map((item) => item.href === "/services" ? (
               <div key={item.href} className="border-b border-rule/60">
                 <div className="flex items-center justify-between">
-                  <Link href="/services" onClick={() => setMobileOpen(false)} className="py-3 font-display text-sm uppercase hover:text-accent">Services</Link>
+                  <Link href="/services" prefetch={mobilePrefetch} onClick={() => setMobileOpen(false)} className="py-3 font-display text-sm uppercase hover:text-accent">Services</Link>
                   <button
                     type="button"
                     aria-label={mobileServicesOpen ? "Hide services" : "Show services"}
@@ -312,7 +314,13 @@ export function Header({ services }: { services: ServiceNavigationItem[] }) {
                 <ul id="mobile-services" className={cn("grid-cols-2 gap-x-4 pb-4", mobileServicesOpen ? "grid" : "hidden")}>
                   {services.map((service) => (
                     <li key={service.slug}>
-                      <Link href={productHref(service.slug)} onClick={() => setMobileOpen(false)} aria-current={pathname === productHref(service.slug) ? "page" : undefined} className={cn("flex min-h-11 items-center border-l border-rule py-2 pl-3 text-sm hover:text-accent", pathname === productHref(service.slug) && "border-accent text-accent-deep")}>
+                      <Link
+                        href={productHref(service.slug)}
+                        prefetch={mobileServicesOpen ? mobilePrefetch : false}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={pathname === productHref(service.slug) ? "page" : undefined}
+                        className={cn("flex min-h-11 items-center border-l border-rule py-2 pl-3 text-sm hover:text-accent", pathname === productHref(service.slug) && "border-accent text-accent-deep")}
+                      >
                         {service.label}
                       </Link>
                     </li>
@@ -323,6 +331,7 @@ export function Header({ services }: { services: ServiceNavigationItem[] }) {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={mobilePrefetch}
                 onClick={() => setMobileOpen(false)}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
