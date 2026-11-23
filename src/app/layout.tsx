@@ -10,8 +10,8 @@ import { WhatsappFab } from "@/components/layout/whatsapp-fab";
 // import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { PageTransition } from "@/components/layout/page-transition";
-import { JOINERY_PAGES } from "@/data/joinery-pages";
-import { SITE, PRODUCTS } from "@/lib/site";
+import { HEADER_MENUS } from "@/data/header-navigation";
+import { SITE } from "@/lib/site";
 import { socialMeta } from "@/lib/seo";
 import { GoogleTagManagerNoScript, GoogleTags } from "@/components/analytics/google-tags";
 
@@ -20,22 +20,6 @@ import { GoogleTagManagerNoScript, GoogleTags } from "@/components/analytics/goo
    that opens on the homepage's target phrase, "joinery company dubai". */
 const HOME_DESCRIPTION =
   "Joinery company in Dubai with its own Al Quoz factory. Custom wardrobes, kitchen cabinets, doors and wall panelling, designed, made and installed in-house.";
-
-// Send only the navigation fields to the client, keeping full service copy server-side.
-const SERVICE_NAVIGATION = [
-  ...JOINERY_PAGES.map((page) => ({
-    slug: page.slug,
-    label: page.name,
-    description: PRODUCTS.find((product) => product.slug === page.slug)?.short ?? page.name,
-    image: page.image,
-  })),
-  {
-    slug: "maintenance-repair",
-    label: "Repair & maintenance",
-    description: "Repairs, refinishing & care",
-    image: { folder: "portraits", base: "j11", alt: "Joiners adjusting fitted cabinetry" },
-  },
-];
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -86,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Header services={SERVICE_NAVIGATION} />
+        <Header menus={HEADER_MENUS} />
         <div className="page-mark" aria-hidden="true">
           <Image src="/favicon-woodgrain.png" alt="" width={76} height={76} className="page-mark-emblem" priority />
         </div>

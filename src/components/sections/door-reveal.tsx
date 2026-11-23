@@ -245,7 +245,7 @@ export function DoorReveal() {
                 built to feel substantial in the hand.
               </p>
               <Link
-                href="/portfolio?cat=doors"
+                href="/portfolio?cat=doors#photo-gallery"
                 className="mt-5 inline-flex items-center gap-2 border border-paper/55 px-5 py-2.5 text-2xs font-semibold uppercase tracking-[0.1em] text-paper transition-colors hover:border-accent hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper sm:mt-6 sm:px-6 sm:py-3 sm:text-xs"
               >
                 Explore our doors <ChevronRight size={15} />

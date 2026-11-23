@@ -7,7 +7,11 @@ import { ChevronRight } from "lucide-react";
 import { SmartImage } from "@/components/ui/smart-image";
 import { SITE } from "@/lib/site";
 
-export function CtaBand() {
+export function CtaBand({
+  headingSize = "text-fluid-4xl",
+}: {
+  headingSize?: "text-fluid-3xl" | "text-fluid-4xl";
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -40,7 +44,7 @@ export function CtaBand() {
 
       <div className="container-wide relative z-10 py-[clamp(4.5rem,4rem+6vw,9rem)] text-center">
         <p className="eyebrow reveal text-accent-soft">Start your project</p>
-        <h2 className="reveal mx-auto mt-5 max-w-[20ch] text-fluid-4xl text-paper" data-delay="1">
+        <h2 className={`reveal mx-auto mt-5 max-w-[20ch] ${headingSize} text-paper`} data-delay="1">
           Let&apos;s build something worth keeping.
         </h2>
         <p className="section-lede reveal mx-auto mt-6 max-w-2xl text-paper/75" data-delay="2">

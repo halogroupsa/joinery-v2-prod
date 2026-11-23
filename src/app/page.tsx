@@ -71,7 +71,7 @@ export default function HomePage() {
       <Testimonials />
       <ProjectQuote />
       <FAQ />
-      <CtaBand />
+      <CtaBand headingSize="text-fluid-3xl" />
     </>
   );
 }

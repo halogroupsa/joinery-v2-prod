@@ -1,0 +1,524 @@
+{
+  "the-valley/kitchen-and-media-wall": [
+    {
+      "path": "/img/projects/the-valley/kitchen-and-media-wall/kitchen-and-island",
+      "sizes": [
+        480,
+        900,
+        1600
+      ],
+      "width": 1600,
+      "height": 1200,
+      "alt": "Light wood kitchen cabinetry and an island, seen from the living area"
+    },
+    {
+      "path": "/img/projects/the-valley/kitchen-and-media-wall/illuminated-media-wall",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A built-in media wall with lit recess, overhead cabinets and low storage"
+    },
+    {
+      "path": "/img/projects/the-valley/kitchen-and-media-wall/media-wall-front",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Front view of the television wall and its full-height display shelving"
+    },
+    {
+      "path": "/img/projects/the-valley/kitchen-and-media-wall/entry-storage",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Timber-toned entry joinery with a mirror and tall storage"
+    }
+  ],
+  "emirates-living/illuminated-display-cabinets": [
+    {
+      "path": "/img/projects/emirates-living/illuminated-display-cabinets/display-cabinets-across-room",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Two illuminated display cabinets set into a wall in the villa"
+    },
+    {
+      "path": "/img/projects/emirates-living/illuminated-display-cabinets/corner-display-shelving",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Backlit display shelves wrapping around an internal corner"
+    },
+    {
+      "path": "/img/projects/emirates-living/illuminated-display-cabinets/paired-display-cabinets",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A straight-on view of the paired display cabinets"
+    },
+    {
+      "path": "/img/projects/emirates-living/illuminated-display-cabinets/display-shelf-detail",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Close view of the illuminated shelves and dark vertical framing"
+    },
+    {
+      "path": "/img/projects/emirates-living/illuminated-display-cabinets/workshop-lighting-check",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Full-height illuminated display shelving set up in the workshop"
+    }
+  ],
+  "emirates-living/wardrobe-and-door-installation": [
+    {
+      "path": "/img/projects/emirates-living/wardrobe-and-door-installation/wardrobe-drawer-fitting",
+      "sizes": [
+        480,
+        900,
+        1600
+      ],
+      "width": 1600,
+      "height": 1200,
+      "alt": "A Halo installer checking a wide drawer in an open fitted wardrobe"
+    },
+    {
+      "path": "/img/projects/emirates-living/wardrobe-and-door-installation/open-wardrobe-installation",
+      "sizes": [
+        480,
+        900,
+        1600
+      ],
+      "width": 1600,
+      "height": 1200,
+      "alt": "An installer working on the lower section of a fitted wardrobe"
+    },
+    {
+      "path": "/img/projects/emirates-living/wardrobe-and-door-installation/door-frame-check",
+      "sizes": [
+        480,
+        900,
+        1600
+      ],
+      "width": 1600,
+      "height": 1200,
+      "alt": "A Halo installer checking the doorway during installation"
+    },
+    {
+      "path": "/img/projects/emirates-living/wardrobe-and-door-installation/doorway-preparation",
+      "sizes": [
+        480,
+        900,
+        1600
+      ],
+      "width": 1600,
+      "height": 1200,
+      "alt": "A team member working at the doorway during the villa fit-out"
+    }
+  ],
+  "jumeirah-lakes-towers/almas-tower-reception-joinery": [
+    {
+      "path": "/img/projects/jumeirah-lakes-towers/almas-tower-reception-joinery/backlit-reception-feature",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A softly backlit, rounded feature set into dark fluted reception panelling"
+    },
+    {
+      "path": "/img/projects/jumeirah-lakes-towers/almas-tower-reception-joinery/illuminated-wall-panels",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A row of textured wall panels with warm illuminated edges"
+    },
+    {
+      "path": "/img/projects/jumeirah-lakes-towers/almas-tower-reception-joinery/framed-glazed-panel",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A tall glazed panel divided by a gold-toned grid"
+    },
+    {
+      "path": "/img/projects/jumeirah-lakes-towers/almas-tower-reception-joinery/metal-trim-detail",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Detail of light panels divided by slim gold-toned framing"
+    }
+  ],
+  "selected-interiors/illuminated-dressing-room": [
+    {
+      "path": "/img/projects/selected-interiors/illuminated-dressing-room/walk-in-dressing-room",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A walk-in dressing room with illuminated shelving on both sides"
+    },
+    {
+      "path": "/img/projects/selected-interiors/illuminated-dressing-room/glazed-wardrobe-display",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Black-framed glazed display doors beside a run of open shelves"
+    },
+    {
+      "path": "/img/projects/selected-interiors/illuminated-dressing-room/wardrobe-drawer-run",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A bank of fitted drawers below the hanging area"
+    },
+    {
+      "path": "/img/projects/selected-interiors/illuminated-dressing-room/lit-shelves-and-drawers",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Built-in shelves and drawers with integrated strip lighting"
+    },
+    {
+      "path": "/img/projects/selected-interiors/illuminated-dressing-room/full-height-wardrobe",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A full-height wardrobe with pale doors and long dark handles"
+    },
+    {
+      "path": "/img/projects/selected-interiors/illuminated-dressing-room/floating-media-cabinet",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A pale floating media cabinet below a wall-mounted television"
+    }
+  ],
+  "selected-interiors/window-seat-and-fitted-storage": [
+    {
+      "path": "/img/projects/selected-interiors/window-seat-and-fitted-storage/illuminated-window-seat",
+      "sizes": [
+        480,
+        900,
+        1600
+      ],
+      "width": 1600,
+      "height": 1200,
+      "alt": "A built-in window seat with drawers and illuminated shelves on either side"
+    },
+    {
+      "path": "/img/projects/selected-interiors/window-seat-and-fitted-storage/wraparound-dressing-shelves",
+      "sizes": [
+        480,
+        900,
+        1600
+      ],
+      "width": 1600,
+      "height": 1200,
+      "alt": "An open dressing room with illuminated shelves wrapping around the corner"
+    },
+    {
+      "path": "/img/projects/selected-interiors/window-seat-and-fitted-storage/full-height-wardrobe-open",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Full-height wardrobe doors open to reveal hanging rails, shelf bays and lower drawers"
+    },
+    {
+      "path": "/img/projects/selected-interiors/window-seat-and-fitted-storage/wardrobe-front",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Pale full-height wardrobe fronts with a central open display column"
+    },
+    {
+      "path": "/img/projects/selected-interiors/window-seat-and-fitted-storage/pull-out-storage",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Two pull-out trays beneath lit wardrobe shelving"
+    },
+    {
+      "path": "/img/projects/selected-interiors/window-seat-and-fitted-storage/wardrobe-handle-detail",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Close view of a slim recessed-profile wardrobe handle against pale doors"
+    },
+    {
+      "path": "/img/projects/selected-interiors/window-seat-and-fitted-storage/display-shelves-and-drawers",
+      "sizes": [
+        480,
+        900,
+        1600
+      ],
+      "width": 1600,
+      "height": 1200,
+      "alt": "Floating shelves above a dark countertop and pale fitted drawers"
+    },
+    {
+      "path": "/img/projects/selected-interiors/window-seat-and-fitted-storage/window-seat-side-view",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A side view of the built-in seat with light below its base"
+    },
+    {
+      "path": "/img/projects/selected-interiors/window-seat-and-fitted-storage/window-seat-and-drawers",
+      "sizes": [
+        480,
+        900,
+        1600
+      ],
+      "width": 1600,
+      "height": 1200,
+      "alt": "A wider view of the window seat, stepped drawer unit and floor-level lighting"
+    }
+  ],
+  "in-house/assembly-and-finishing": [
+    {
+      "path": "/img/projects/in-house/assembly-and-finishing/joinery-workshop",
+      "sizes": [
+        480,
+        900,
+        1600
+      ],
+      "width": 1600,
+      "height": 1200,
+      "alt": "Halo team members assembling cabinets in the joinery workshop"
+    },
+    {
+      "path": "/img/projects/in-house/assembly-and-finishing/reading-shop-drawings",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Two team members reviewing drawings at a workshop bench"
+    },
+    {
+      "path": "/img/projects/in-house/assembly-and-finishing/shaping-curved-panel",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A joiner working on a curved panel at a workshop bench"
+    },
+    {
+      "path": "/img/projects/in-house/assembly-and-finishing/illuminated-panel-test",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Halo team members checking the lighting in a large ribbed panel"
+    },
+    {
+      "path": "/img/projects/in-house/assembly-and-finishing/sanding-panel-edge",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A joiner sanding a panel in the finishing area"
+    },
+    {
+      "path": "/img/projects/in-house/assembly-and-finishing/cabinetry-appliance-fit",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Halo joiners checking cabinetry around built-in appliances"
+    }
+  ],
+  "in-house/furniture-and-joinery": [
+    {
+      "path": "/img/projects/in-house/furniture-and-joinery/table-collection",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Low and full-height tables from a collection laid out in the workshop"
+    },
+    {
+      "path": "/img/projects/in-house/furniture-and-joinery/pedestal-table",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A timber-toned table with broad pedestal legs"
+    },
+    {
+      "path": "/img/projects/in-house/furniture-and-joinery/low-round-tables",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Round timber-toned coffee tables on angular bases"
+    },
+    {
+      "path": "/img/projects/in-house/furniture-and-joinery/paired-round-tables",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Two compact round tables with dark curved legs"
+    },
+    {
+      "path": "/img/projects/in-house/furniture-and-joinery/rounded-table-edge",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Close view of the rounded edge and cylindrical base of a dark table"
+    },
+    {
+      "path": "/img/projects/in-house/furniture-and-joinery/cabinet-assembly",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A team member beside a timber-toned cabinet carcass on the assembly bench"
+    },
+    {
+      "path": "/img/projects/in-house/furniture-and-joinery/curved-ribbed-joinery",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "A Halo joiner positioning a tall curved piece with vertical timber ribs"
+    },
+    {
+      "path": "/img/projects/in-house/furniture-and-joinery/ribbed-panel-detail",
+      "sizes": [
+        480,
+        900,
+        1575
+      ],
+      "width": 1575,
+      "height": 2100,
+      "alt": "Close view of closely spaced ribs on a curved joinery panel"
+    }
+  ]
+}

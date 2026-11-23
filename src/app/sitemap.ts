@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { JOINERY_PAGES } from "@/data/joinery-pages";
+import { collectionPath, IN_HOUSE_PATH, PROJECT_COLLECTIONS, PROJECTS, projectPath, type CollectionSlug } from "@/data/projects";
 import { MAINTENANCE_HREF } from "@/data/maintenance";
 
 export const dynamic = "force-static";
@@ -12,6 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE.url, lastModified: reviewedOn, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE.url}/portfolio`, changeFrequency: "weekly", priority: 0.8 },
+    ...[
+      IN_HOUSE_PATH,
+      ...(Object.keys(PROJECT_COLLECTIONS) as CollectionSlug[]).map(collectionPath),
+      ...PROJECTS.map(projectPath),
+    ].map((path) => ({ url: `${SITE.url}${path}`, lastModified: "2026-11-20" })),
     { url: `${SITE.url}/about`, lastModified: reviewedOn, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/contact`, lastModified: "2026-11-04", changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/services`, changeFrequency: "monthly", priority: 0.9 },

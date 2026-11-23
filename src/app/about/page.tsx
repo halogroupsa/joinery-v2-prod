@@ -267,7 +267,7 @@ export default function AboutPage() {
             {PRODUCTS.map((p, i) => (
               <Link
                 key={p.slug}
-                href={`/portfolio?cat=${p.slug}`}
+                href={`/portfolio?cat=${p.slug}#photo-gallery`}
                 className="reveal group flex flex-col gap-2 bg-paper p-7 transition-colors hover:bg-paper-warm"
                 data-delay={String((i % 3) + 1)}
               >

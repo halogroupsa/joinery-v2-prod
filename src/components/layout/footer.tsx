@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { IN_HOUSE_PATH } from "@/data/projects";
 import { MAINTENANCE_HREF } from "@/data/maintenance";
 import { SITE, PRODUCTS, productHref } from "@/lib/site";
 
@@ -50,6 +51,7 @@ export function Footer() {
             <ul className="grid gap-2 text-sm text-paper/70">
               <li><Link href="/" className="transition-colors hover:text-paper">Home</Link></li>
               <li><Link href="/portfolio" className="transition-colors hover:text-paper">Portfolio</Link></li>
+              <li><Link href={IN_HOUSE_PATH} className="transition-colors hover:text-paper">In-house joinery projects</Link></li>
               <li><Link href="/services" className="transition-colors hover:text-paper">Joinery services</Link></li>
               <li><Link href={MAINTENANCE_HREF} className="transition-colors hover:text-paper">Furniture repair &amp; maintenance</Link></li>
               <li><Link href="/about" className="transition-colors hover:text-paper">About</Link></li>

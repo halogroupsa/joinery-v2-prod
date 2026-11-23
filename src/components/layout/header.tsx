@@ -1,17 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { SITE, productHref } from "@/lib/site";
-import { ServicesMenu, type ServiceNavigationItem } from "@/components/layout/services-menu";
+import { SITE } from "@/lib/site";
+import { isMenuSection, NavigationMenu, type NavigationMenuConfig, type NavigationMenuId } from "@/components/layout/navigation-menu";
 
-const NAV = [
-  { label: "Services", href: "/services" },
-  { label: "Portfolio", href: "/portfolio" },
+const NAV_LINKS = [
   { label: "Craft", href: "/#craft" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/about" },
@@ -21,22 +19,29 @@ const NAV = [
 // Nav entries that point at an on-page section rather than a route ("/#craft"
 // -> "craft"). These need a scroll-spy to stay lit, since the pathname alone
 // can't tell us where on the home page we are.
-const SECTION_IDS = NAV.filter((item) => item.href.startsWith("/#")).map((item) =>
+const SECTION_IDS = NAV_LINKS.filter((item) => item.href.startsWith("/#")).map((item) =>
   item.href.slice(2),
 );
 
-export function Header({ services }: { services: ServiceNavigationItem[] }) {
+export function Header({ menus }: { menus: Record<NavigationMenuId, NavigationMenuConfig> }) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
+  const [desktopMenu, setDesktopMenu] = useState<NavigationMenuId | null>(null);
+  const [mobileMenu, setMobileMenu] = useState<NavigationMenuId | null>(
+    isMenuSection(pathname, menus.portfolio.href) ? "portfolio" : "services",
+  );
+  const menuList = [menus.services, menus.portfolio];
   // The closed drawer can still intersect Next's prefetch margin.
   const mobilePrefetch = mobileOpen ? undefined : false;
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
   const mobilePanelRef = useRef<HTMLElement>(null);
-  const pathname = usePathname();
+  const changeDesktopMenu = useCallback((menu: NavigationMenuId, open: boolean) => {
+    // A delayed pointer-leave from one panel must not close the other panel.
+    setDesktopMenu((current) => open ? menu : current === menu ? null : current);
+  }, []);
 
   useEffect(() => {
     const sectionIds = pathname === "/" ? SECTION_IDS : [];
@@ -83,8 +88,9 @@ export function Header({ services }: { services: ServiceNavigationItem[] }) {
 
   useEffect(() => {
     setMobileOpen(false);
-    setServicesOpen(false);
-  }, [pathname]);
+    setDesktopMenu(null);
+    setMobileMenu(isMenuSection(pathname, menus.portfolio.href) ? "portfolio" : "services");
+  }, [pathname, menus.portfolio.href]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -120,7 +126,7 @@ export function Header({ services }: { services: ServiceNavigationItem[] }) {
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
     const onChange = () => {
-      setServicesOpen(false);
+      setDesktopMenu(null);
       setMobileOpen(false);
     };
     desktop.addEventListener("change", onChange);
@@ -129,8 +135,11 @@ export function Header({ services }: { services: ServiceNavigationItem[] }) {
 
   // Every primary page opens with a dark hero, so use light chrome (transparent
   // bar + inverted logo) at the top of those routes; solid paper once scrolled.
-  const DARK_HERO_ROUTES = ["/", "/about", "/contact", "/portfolio", "/services"];
-  const darkChrome = (DARK_HERO_ROUTES.includes(pathname) || pathname.startsWith("/services/")) && !scrolled && !mobileOpen && !servicesOpen;
+  const DARK_HERO_ROUTES = ["/", "/about", "/contact", "/services"];
+  const darkHero = DARK_HERO_ROUTES.includes(pathname)
+    || pathname.startsWith("/services/")
+    || isMenuSection(pathname, menus.portfolio.href);
+  const darkChrome = darkHero && !scrolled && !mobileOpen && !desktopMenu;
 
   const isActive = (href: string) => {
     if (href.startsWith("/#")) return pathname === "/" && activeSection === href.slice(2);
@@ -140,10 +149,10 @@ export function Header({ services }: { services: ServiceNavigationItem[] }) {
 
   return (
     <>
-      {servicesOpen && (
+      {desktopMenu && (
         <div
           aria-hidden
-          onPointerDown={() => setServicesOpen(false)}
+          onPointerDown={() => setDesktopMenu(null)}
           className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-30 hidden bg-carbon/35 lg:block"
         />
       )}
@@ -202,9 +211,16 @@ export function Header({ services }: { services: ServiceNavigationItem[] }) {
           {/* Matches halo-ae-next's `.main-menu ul li a`: the display face at
               --text-small, weight 400, uppercase, no extra tracking. */}
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
-            {NAV.map((item) => item.href === "/services" ? (
-              <ServicesMenu key={item.href} services={services} open={servicesOpen} onOpenChange={setServicesOpen} />
-            ) : (
+            {menuList.map((menu) => (
+              <NavigationMenu
+                key={menu.id}
+                menu={menu}
+                pathname={pathname}
+                open={desktopMenu === menu.id}
+                onOpenChange={changeDesktopMenu}
+              />
+            ))}
+            {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -296,38 +312,50 @@ export function Header({ services }: { services: ServiceNavigationItem[] }) {
           {/* Link sizing matches halo-ae-next's .mobile-sidebar-menu, which
               runs both link levels at --text-small (14 -> 15px). */}
           <nav className="mt-10 grid gap-1" aria-label="Mobile">
-            {NAV.map((item) => item.href === "/services" ? (
-              <div key={item.href} className="border-b border-rule/60">
-                <div className="flex items-center justify-between">
-                  <Link href="/services" prefetch={mobilePrefetch} onClick={() => setMobileOpen(false)} className="py-3 font-display text-sm uppercase hover:text-accent">Services</Link>
-                  <button
-                    type="button"
-                    aria-label={mobileServicesOpen ? "Hide services" : "Show services"}
-                    aria-expanded={mobileServicesOpen}
-                    aria-controls="mobile-services"
-                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                    className="grid h-11 w-11 place-items-center"
-                  >
-                    <ChevronDown size={17} aria-hidden className={cn("transition-transform duration-base", mobileServicesOpen && "rotate-180")} />
-                  </button>
+            {menuList.map((menu) => {
+              const expanded = mobileMenu === menu.id;
+              return (
+                <div key={menu.id} className="border-b border-rule/60">
+                  <div className="flex items-center justify-between">
+                    <Link
+                      href={menu.href}
+                      prefetch={mobilePrefetch}
+                      onClick={() => setMobileOpen(false)}
+                      aria-current={pathname === menu.href ? "page" : undefined}
+                      className={cn("py-3 font-display text-sm uppercase hover:text-accent", isMenuSection(pathname, menu.href) && "text-accent")}
+                    >
+                      {menu.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={`${expanded ? "Hide" : "Show"} ${menu.label.toLowerCase()}`}
+                      aria-expanded={expanded}
+                      aria-controls={`mobile-${menu.id}`}
+                      onClick={() => setMobileMenu(expanded ? null : menu.id)}
+                      className="grid h-11 w-11 place-items-center"
+                    >
+                      <ChevronDown size={17} aria-hidden className={cn("transition-transform duration-base motion-reduce:transition-none", expanded && "rotate-180")} />
+                    </button>
+                  </div>
+                  <ul id={`mobile-${menu.id}`} className={cn("grid-cols-2 gap-x-4 pb-4", expanded ? "grid" : "hidden")}>
+                    {menu.items.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          prefetch={expanded ? mobilePrefetch : false}
+                          onClick={() => setMobileOpen(false)}
+                          aria-current={pathname === item.href ? "page" : undefined}
+                          className={cn("flex min-h-11 items-center border-l border-rule py-2 pl-3 text-sm hover:text-accent", isMenuSection(pathname, item.href) && "border-accent text-accent-deep")}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul id="mobile-services" className={cn("grid-cols-2 gap-x-4 pb-4", mobileServicesOpen ? "grid" : "hidden")}>
-                  {services.map((service) => (
-                    <li key={service.slug}>
-                      <Link
-                        href={productHref(service.slug)}
-                        prefetch={mobileServicesOpen ? mobilePrefetch : false}
-                        onClick={() => setMobileOpen(false)}
-                        aria-current={pathname === productHref(service.slug) ? "page" : undefined}
-                        className={cn("flex min-h-11 items-center border-l border-rule py-2 pl-3 text-sm hover:text-accent", pathname === productHref(service.slug) && "border-accent text-accent-deep")}
-                      >
-                        {service.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
+              );
+            })}
+            {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

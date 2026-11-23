@@ -48,6 +48,7 @@ function TransitionEvents() {
       if (!(event.target instanceof Element)) return;
       const link = event.target.closest<HTMLAnchorElement>("a[href]");
       if (!link || (link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+      if (link.getAttribute("aria-haspopup") === "dialog") return;
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin || !["http:", "https:"].includes(url.protocol)) return;
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;

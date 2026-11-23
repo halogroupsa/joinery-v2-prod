@@ -29,7 +29,7 @@ export function Aftercare() {
             <p className="eyebrow reveal">After handover</p>
             <h2
               id="aftercare-title"
-              className="reveal mt-4 text-fluid-2xl text-paper text-balance"
+              className="reveal mt-4 text-fluid-3xl text-paper text-balance"
               data-delay="1"
             >
               And when something needs putting right, we come back.

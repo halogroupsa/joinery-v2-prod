@@ -434,7 +434,7 @@ export function KitchenMaterialAtlas() {
             resolved around your architecture.
           </p>
           <Link
-            href="/portfolio?cat=kitchens"
+            href="/portfolio?cat=kitchens#photo-gallery"
             className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-carbon transition-[gap,color] hover:gap-3 hover:text-accent-deep"
           >
             See completed kitchens <ArrowUpRight size={16} />

@@ -46,7 +46,7 @@ export default async function JoineryDetailPage({ params }: Props) {
 
   const related = JOINERY_PAGES.filter((item) => item.slug !== page.slug).slice(0, 3);
   const portfolioItems = GALLERY_ITEMS.filter((item) => item.categorySlug === page.slug).slice(0, 6);
-  const portfolioHref = `/portfolio?cat=${page.slug}`;
+  const portfolioHref = `/portfolio?cat=${page.slug}#photo-gallery`;
   const portfolioImages = portfolioItems.map((item) => {
     const meta = imageMeta(item.folder, item.base);
     return {
@@ -96,7 +96,7 @@ export default async function JoineryDetailPage({ params }: Props) {
       />
       <PageHero
         crumb={page.name}
-        parentCrumb={{ label: "Services", href: "/services" }}
+        parentCrumbs={[{ label: "Services", href: "/services" }]}
         eyebrow={page.eyebrow}
         title={page.title}
         intro={page.intro}

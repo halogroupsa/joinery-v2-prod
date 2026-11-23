@@ -130,7 +130,7 @@ export default function MaintenancePage() {
 
       <PageHero
         crumb="Maintenance & repair"
-        parentCrumb={{ label: "Services", href: "/services" }}
+        parentCrumbs={[{ label: "Services", href: "/services" }]}
         eyebrow="Carpenter & furniture repair services in Dubai"
         title="When joinery stops working, it can usually be put right."
         intro="Doors that catch, hinges that have given up, water damage under a sink, a scratched worktop or a wardrobe that no longer closes. Our carpenters repair, restore and maintain furniture and joinery across Dubai — including pieces we did not build."
