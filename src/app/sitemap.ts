@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
+import { blogPosts } from "@/data/blog-posts";
+import { archivePages, archivePath } from "@/lib/archive-pagination";
 import { JOINERY_PAGES } from "@/data/joinery-pages";
 import { collectionPath, IN_HOUSE_PATH, PROJECT_COLLECTIONS, PROJECTS, projectPath, type CollectionSlug } from "@/data/projects";
 import { MAINTENANCE_HREF } from "@/data/maintenance";
@@ -12,6 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const reviewedOn = "2026-11-03";
   return [
     { url: SITE.url, lastModified: reviewedOn, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE.url}${archivePath()}` },
+    ...archivePages(blogPosts.length).map((page) => ({ url: `${SITE.url}${archivePath(page)}` })),
+    ...blogPosts.map(({ slug, publishedAt }) => ({ url: `${SITE.url}/blog/${slug}`, lastModified: publishedAt })),
     { url: `${SITE.url}/portfolio`, changeFrequency: "weekly", priority: 0.8 },
     ...[
       IN_HOUSE_PATH,
