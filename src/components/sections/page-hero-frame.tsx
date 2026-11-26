@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export interface PageHeroFrameProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
   background?: React.ReactNode;
@@ -49,14 +49,15 @@ export function PageHeroFrame({ eyebrow, title, intro, background, crumb, parent
           )}
         </nav>
 
-        {/* The eyebrow carries each page's target search phrase ("Custom
-            wardrobes in Dubai"), so it lives inside the h1 rather than in a
-            separate <p>; the display line alone rarely names the service.
-            The bare space keeps the two parts from running together as one
-            word in the extracted heading text. */}
+        {/* Service pages can provide a search phrase as part of the heading.
+            Article titles are complete headings on their own. */}
         <h1 className="text-paper">
-          <span className="eyebrow block leading-normal text-accent-soft">{eyebrow}</span>{" "}
-          <span className="mt-5 block max-w-[18ch] text-fluid-4xl">{title}</span>
+          {eyebrow && (
+            <>
+              <span className="eyebrow block leading-normal text-accent-soft">{eyebrow}</span>{" "}
+            </>
+          )}
+          <span className={`${eyebrow ? "mt-5 " : ""}block max-w-[18ch] text-fluid-4xl`}>{title}</span>
         </h1>
         {intro && (
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/75">{intro}</p>

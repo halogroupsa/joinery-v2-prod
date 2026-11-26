@@ -63,7 +63,6 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <PageHero
-        eyebrow="Workshop guide"
         title={post.title}
         intro={post.description}
         crumb={post.title}
@@ -80,9 +79,17 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                 {paragraphs.map((paragraph) => <p key={paragraph} className="section-lede text-ink-soft">{paragraph}</p>)}
               </section>
             ))}
-            <p className="section-lede text-ink-soft">
-              See how the <Link href="/about" className="underline underline-offset-4">Joinery.ae workshop</Link> takes drawings through manufacture and installation, and explore its <Link href="/services/residential-furniture" className="underline underline-offset-4">bespoke residential furniture service</Link> for home projects. The <a href="https://awinet.org/standards/submittals/1-0-2-0-submittals/" className="underline underline-offset-4">Architectural Woodwork Institute’s guide to shop drawings and samples</a> explains what those documents communicate.
-            </p>
+            <ul className="space-y-2 section-lede text-ink-soft">
+              {post.relatedLinks.map(({ href, label }) => (
+                <li key={href}>
+                  {href.startsWith("/") ? (
+                    <Link href={href} className="underline underline-offset-4">{label}</Link>
+                  ) : (
+                    <a href={href} className="underline underline-offset-4">{label}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </article>

@@ -1,10 +1,62 @@
 export const blogPosts = [
   {
+    slug: "kitchen-cabinet-scope-checklist-dubai",
+    title: "Cabinet-only scope or full kitchen renovation: where is the handoff?",
+    description: "Use this Dubai kitchen cabinet scope checklist to assign removal, worktops, appliances and services before the workshop starts manufacture.",
+    publishedAt: "2026-11-26",
+    image: {
+      folder: "kitchens",
+      base: "kitchen-01",
+      alt: "Metal-finish kitchen cabinets with built-in ovens and cove lighting"
+    },
+    relatedLinks: [
+      {
+        href: "/services/kitchens",
+        label: "Bespoke kitchen cabinets and joinery"
+      }
+    ],
+    sections: [
+      {
+        heading: "Read “kitchen installation” with a pencil in hand",
+        paragraphs: [
+          "The cabinet quote says supply and installation. The kitchen drawing shows a working sink, an oven and a stone worktop. Write a name beside each of those items. You may find the workshop is fitting the units, the stone company is making the top, and nobody has booked the plumber for the return visit.",
+          "In Dubai, a cabinet-only package can fit a project where the room is ready or a separate contractor is coordinating the works. Ask the workshop what it includes in writing. Depending on the package, that can cover shop drawings, manufacture, delivery and fixing the cabinets with the agreed fittings and panels."
+        ]
+      },
+      {
+        heading: "Give the room a handover date",
+        paragraphs: [
+          "Before the installer measures up, ask which finishes and services have to be in place. If a new floor changes the finished height, confirm which measurement the workshop will build from. Ask who removes the existing units, makes good the exposed walls and signs off that the room is ready.",
+          "Share the exact sink, hob, hood, oven and fridge models. The people responsible for the services and appliances should review the drawings for connection points, clearances and access. If a model is still undecided, mark the opening that depends on it and agree when the selection has to be made."
+        ]
+      },
+      {
+        heading: "Set out the worktop and appliance sequence",
+        paragraphs: [
+          "Ask who will template the worktop and when. The worktop team may need the fitted units, sink or appliance details before it can measure or cut. Agree who checks appliance cut-outs and which trade comes back to connect and test the equipment.",
+          "A client-supplied sink is a good test of the schedule. Give someone responsibility for getting it on site, passing on the fitting information and arranging the connection after the worktop is in. Put those tasks on the same programme as cabinet delivery."
+        ]
+      },
+      {
+        heading: "Put the boundaries on a single sheet",
+        paragraphs: [
+          "Make a column for the item, a column for the person responsible and a column for what they need before starting. Include strip-out and disposal, cabinet drawings, worktop, splashback, plumbing, electrical work, appliance fitting and final touch-ups. Check who coordinates access or approvals where they apply.",
+          "Use the sheet to compare a cabinet-only quote and a broader renovation quote. Send it with the room photographs and appliance list when you contact the workshop. If two trades share an item, name the person who accepts the first trade’s work before the next one starts."
+        ]
+      }
+    ]
+  },
+  {
     slug: "bespoke-joinery-brief-dubai",
-    title: "What to give a Dubai workshop before ordering bespoke joinery",
+    title: "Planning bespoke joinery in Dubai for 2027: what the workshop needs",
     description: "Prepare a bespoke joinery brief with room photos, retained finishes, appliance details and a clear plan for measurements and drawing approval.",
     publishedAt: "2026-11-25",
     image: { folder: "common", base: "in-house-facility-v2", alt: "Joiners handling a curved timber panel in the Al Quoz workshop" },
+    relatedLinks: [
+      { href: "/about", label: "Joinery.ae workshop" },
+      { href: "/services/residential-furniture", label: "Bespoke residential furniture service" },
+      { href: "https://awinet.org/standards/submittals/1-0-2-0-submittals/", label: "Architectural Woodwork Institute’s guide to shop drawings and samples" },
+    ],
     sections: [
       {
         heading: "Start with what the room needs to do",
