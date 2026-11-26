@@ -47,7 +47,7 @@ export function ServiceProcess({ steps }: { steps: ProcessStep[] }) {
   );
 }
 
-export function ServiceScope({ guide }: { guide: Guide }) {
+export function ServiceScope({ guide, isKitchen }: { guide: Guide; isKitchen: boolean }) {
   return (
     <section className="section border-t border-rule bg-paper-warm" aria-labelledby="service-quotation-scope-title">
       <div className="container-wide grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
@@ -59,7 +59,16 @@ export function ServiceScope({ guide }: { guide: Guide }) {
             <h3 className="font-display text-xl">Joinery or a full renovation?</h3>
             <p className="section-lede mt-3 text-ink-soft">Joinery&apos;s specialist package focuses on measured cabinetry, technical drawings, manufacture and fitting. Related building work needs to be listed separately in the agreed scope.</p>
             <p className="section-lede mt-4 text-ink-soft">Halo&apos;s full renovation service coordinates the wider project, including design, approvals, construction, building services and finishes. If your brief includes moving walls or services, or renovating several rooms, discuss that wider scope with Halo.</p>
-            <a href="https://halo.ae/services/villa-renovation-dubai" className="btn-link mt-5">Explore Halo renovations <ArrowUpRight size={16} aria-hidden /></a>
+            <div className="mt-5 flex flex-col items-start gap-3">
+              {isKitchen && (
+                <a href="https://halo.ae/residential/kitchens" className="btn-link">
+                  Plan a full kitchen renovation with Halo Interiors <ArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
+              <a href="https://halo.ae/services/villa-renovation-dubai" className="btn-link">
+                Explore Halo renovations <ArrowUpRight size={16} aria-hidden />
+              </a>
+            </div>
           </div>
         </div>
         <dl className="divide-y divide-rule border-y border-rule">

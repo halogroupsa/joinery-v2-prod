@@ -208,7 +208,7 @@ export default async function JoineryDetailPage({ params }: Props) {
       )}
 
       <ServiceProcess steps={serviceProcess(page, guide)} />
-      {guide && <ServiceScope guide={guide} />}
+      {guide && <ServiceScope guide={guide} isKitchen={page.slug === "kitchens"} />}
       {guide && <ProjectQuote id="service-quote" title={guide.quoteTitle} subject={page.name.toLowerCase()} inputs={guide.quoteInputs} note={guide.quoteNote} />}
 
       <FAQ
