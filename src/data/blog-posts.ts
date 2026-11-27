@@ -1,5 +1,44 @@
 export const blogPosts = [
   {
+    slug: "measure-fitted-wardrobe-uneven-room-dubai",
+    title: "What to measure before ordering a fitted wardrobe for an uneven room",
+    description: "Measure ceiling height, wall width, skirting and access before ordering a fitted wardrobe for an uneven room in Dubai.",
+    publishedAt: "2026-11-28",
+    image: {
+      folder: "wardrobes",
+      base: "services-joinery-wardrobes-builtin-wardrobes",
+      alt: "Built-in wardrobes with illuminated shelves and tall cabinet doors"
+    },
+    relatedLinks: [
+      { href: "/services/wardrobes", label: "Bespoke fitted wardrobes in Dubai" },
+      { href: "https://havenly.ae/interior-organizing/bedroom/", label: "Havenly’s bedroom and wardrobe organising service" },
+      { href: "https://awinet.org/standards/requirements-architectural-wood-casework/3-1-general-5/", label: "Architectural Woodwork Institute guidance on verifying field measurements" }
+    ],
+    sections: [
+      {
+        heading: "Measure the opening in more than one place",
+        paragraphs: [
+          "Measure the height at both ends and in the middle. Note the width near the floor, halfway up and near the ceiling. A wall that looks straight beside a bed can be several millimetres different higher up. Give the workshop each reading so the final design has room for installation and the doors sit square.",
+          "Draw a quick front view and label the three heights H1, H2 and H3. Add the three widths, then sketch the skirting and any ceiling step. On a small plan view, show the bedroom door swing, the route from the entrance and anything up against the wardrobe wall."
+        ]
+      },
+      {
+        heading: "Show what stays around the cabinet",
+        paragraphs: [
+          "Photograph the skirting in profile and confirm whether it stays or comes out. Ask the workshop to show the side scribes, the pieces it will fit against an uneven wall, on the drawing. Decide whether a change in the ceiling line will be taken up by a top panel, a visible gap or a different cabinet height.",
+          "Mark sockets, switches and access panels that must remain reachable. Imagine opening the wardrobe door with the bed and bedside table in place. If a handle hits the wall or a drawer cannot clear a bed, the workshop needs that information before it makes the cabinet."
+        ]
+      },
+      {
+        heading: "Bring the measurements and a short list of what you store",
+        paragraphs: [
+          "Send the sketch, photos and what you need to hang or fold. If the current wardrobe is full of things you no longer use, a bedroom organising session with Havenly can help decide what the new cabinet actually needs to hold.",
+          "Treat your sketch as a briefing tool. Agree when the workshop will measure the finished room, particularly if the floor, ceiling or skirting is changing, and which version of the drawing you will approve before manufacture."
+        ]
+      }
+    ]
+  },
+  {
     slug: "bespoke-pedestal-dining-table-dubai",
     title: "What to check before ordering a bespoke pedestal dining table in Dubai",
     description: "Plan a bespoke pedestal dining table around knee room, chair positions, tabletop support and delivery access before you approve the shop drawing.",
