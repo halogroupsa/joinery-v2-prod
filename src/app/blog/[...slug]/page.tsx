@@ -130,12 +130,31 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
             <div className="max-w-[46rem] lg:col-start-1 lg:row-start-1">
               <div className="space-y-8 sm:space-y-10">
-                {sections.map(({ heading, id, paragraphs }) => (
-                  <section key={id} className="space-y-4 border-b border-rule pb-8 sm:pb-10">
-                    <h2 id={id} tabIndex={-1} className="scroll-mt-6 text-fluid-2xl leading-tight">{heading}</h2>
-                    {paragraphs.map((paragraph) => (
+                {sections.map((section) => (
+                  <section key={section.id} className="space-y-4 border-b border-rule pb-8 sm:pb-10">
+                    <h2 id={section.id} tabIndex={-1} className="scroll-mt-6 text-fluid-2xl leading-tight">{section.heading}</h2>
+                    {section.paragraphs.map((paragraph) => (
                       <p key={paragraph} className="text-md leading-[1.75] text-ink-soft">{paragraph}</p>
                     ))}
+                    {"scopeRows" in section && (
+                      <table className="w-full table-fixed border border-rule text-left text-sm leading-relaxed">
+                        <caption className="sr-only">Kitchen cabinet scope checklist</caption>
+                        <thead className="bg-paper-warm">
+                          <tr>
+                            <th scope="col" className="w-[36%] p-3 sm:p-4">Scope item</th>
+                            <th scope="col" className="p-3 sm:p-4">What to agree</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-rule">
+                          {section.scopeRows.map(([item, handoff]) => (
+                            <tr key={item}>
+                              <th scope="row" className="break-words p-3 align-top font-semibold sm:p-4">{item}</th>
+                              <td className="break-words p-3 align-top text-ink-soft sm:p-4">{handoff}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
                   </section>
                 ))}
               </div>

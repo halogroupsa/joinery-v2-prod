@@ -1,8 +1,47 @@
 export const blogPosts = [
   {
+    slug: "bespoke-pedestal-dining-table-dubai",
+    title: "What to check before ordering a bespoke pedestal dining table in Dubai",
+    description: "Plan a bespoke pedestal dining table around knee room, chair positions, tabletop support and delivery access before you approve the shop drawing.",
+    publishedAt: "2026-11-27",
+    image: {
+      folder: "residential_furniture",
+      base: "dining-tables",
+      alt: "Long dining table with upholstered chairs beside full-height windows"
+    },
+    relatedLinks: [
+      { href: "/services/residential-furniture", label: "Bespoke residential furniture by Joinery" },
+      { href: "/blog/bespoke-joinery-brief-dubai", label: "What to send the joinery workshop before ordering" },
+      { href: "https://awinet.org/standards/requirements-category/manufacturer-supplier-responsibility/", label: "Architectural Woodwork Institute guidance on shop drawings" }
+    ],
+    sections: [
+      {
+        heading: "Draw the chairs and the base together",
+        paragraphs: [
+          "For a bespoke pedestal dining table, ask for a drawing with the base and chairs shown in plan. Check where people will sit, where their feet will land and how far the chairs can tuck in. An open edge can still hide a wide base plate that catches your feet.",
+          "Measure the chairs you plan to keep, including the arm height. If the designer proposes two supports under an elongated top, test the middle seats first. You want everyone to have a natural spot to sit with room to move."
+        ]
+      },
+      {
+        heading: "See the base from a seated position",
+        paragraphs: [
+          "A substantial pedestal can look elegant in an elevation and feel bulky once you pull up a chair. Mark its outline on the floor with tape, then try the chairs in the normal positions. Allow for people walking around the table when the chairs are occupied.",
+          "Give the workshop the tabletop material and finished dimensions before it details the support. Ask how it will check stability and what needs to be shown on the drawing, especially if you want a heavy stone top or a long overhang."
+        ]
+      },
+      {
+        heading: "Approve the edge, joints and delivery route",
+        paragraphs: [
+          "Ask to see a sample from the angle you will look at every day. Check how the edge feels under your forearm and how the timber grain runs across the top. If the base and top travel separately, confirm who assembles them and where the connections will be visible.",
+          "For a Dubai apartment, send the workshop the narrowest doorway, the lift opening and any tight corridor turn. The drawing should show the finished table and the largest piece the delivery team will have to carry."
+        ]
+      }
+    ]
+  },
+  {
     slug: "kitchen-cabinet-scope-checklist-dubai",
     title: "Cabinet-only scope or full kitchen renovation: where is the handoff?",
-    description: "Use this Dubai kitchen cabinet scope checklist to assign removal, worktops, appliances and services before the workshop starts manufacture.",
+    description: "Compare cabinet-only quotes and full kitchen renovations in Dubai. Check who handles hardware, worktops, appliances, plumbing and rewiring.",
     publishedAt: "2026-11-26",
     image: {
       folder: "kitchens",
@@ -13,14 +52,18 @@ export const blogPosts = [
       {
         href: "/services/kitchens",
         label: "Bespoke kitchen cabinets and joinery"
+      },
+      {
+        href: "https://halo.ae/residential/kitchens",
+        label: "Full kitchen renovation in Dubai with Halo Interiors"
       }
     ],
     sections: [
       {
-        heading: "Read “kitchen installation” with a pencil in hand",
+        heading: "What does a cabinet-only quote cover?",
         paragraphs: [
-          "The cabinet quote says supply and installation. The kitchen drawing shows a working sink, an oven and a stone worktop. Write a name beside each of those items. You may find the workshop is fitting the units, the stone company is making the top, and nobody has booked the plumber for the return visit.",
-          "In Dubai, a cabinet-only package can fit a project where the room is ready or a separate contractor is coordinating the works. Ask the workshop what it includes in writing. Depending on the package, that can cover shop drawings, manufacture, delivery and fixing the cabinets with the agreed fittings and panels."
+          "A cabinet-only quote can cover drawings, manufacture, delivery and fitting the units with the agreed hardware. Ask for a full kitchen renovation brief if the job also needs strip-out, changes to water or electrical points, and someone to coordinate the other trades.",
+          "Picture the kitchen drawing with a sink, an oven and a stone worktop. Write a name beside each. You might find the workshop is fitting the units, the stone company is making the top, and nobody has booked the plumber’s return visit."
         ]
       },
       {
@@ -40,8 +83,16 @@ export const blogPosts = [
       {
         heading: "Put the boundaries on a single sheet",
         paragraphs: [
-          "Make a column for the item, a column for the person responsible and a column for what they need before starting. Include strip-out and disposal, cabinet drawings, worktop, splashback, plumbing, electrical work, appliance fitting and final touch-ups. Check who coordinates access or approvals where they apply.",
-          "Use the sheet to compare a cabinet-only quote and a broader renovation quote. Send it with the room photographs and appliance list when you contact the workshop. If two trades share an item, name the person who accepts the first trade’s work before the next one starts."
+          "Use this kitchen cabinet scope checklist to compare quotations. Add a named owner and a date beside each line. If two trades share an item, name the person who accepts the first trade’s work before the next one starts.",
+          "Send the completed list with room photographs and appliance models when you contact the workshop. If the brief also involves strip-out, a new layout or several trades working across the room, ask Halo Interiors about managing the full kitchen renovation."
+        ],
+        scopeRows: [
+          ["Cabinets and hardware", "Ask the workshop which cabinets, hinges, runners, handles and fitting work are quoted. Approve the schedule and drawings before manufacture."],
+          ["Worktop and splashback", "Name who measures, supplies and fits each. Agree who provides the sink and hob cut-out sizes and when templating can start."],
+          ["Appliances", "Record who provides model details, who fits the units and who connects and tests them after installation."],
+          ["Plumbing", "Confirm who moves or prepares water and waste points, then returns to connect and check the sink and dishwasher."],
+          ["Rewiring and lighting", "Identify who reviews new points and circuits, carries out the electrical work and signs off the agreed checks."],
+          ["Strip-out and room readiness", "Name who removes the old units, makes good the surfaces and confirms the finished levels and access before final measurement."]
         ]
       }
     ]
