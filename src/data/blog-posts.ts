@@ -1,5 +1,53 @@
 export const blogPosts = [
   {
+    slug: "pantry-cabinet-heavy-appliance-storage-dubai",
+    title: "Plan a pantry cabinet around heavy appliances and everyday reach",
+    description: "Plan a Dubai pantry cabinet around appliance weight, reach, power and ventilation. Give the workshop the dimensions and operating requirements before fabrication.",
+    publishedAt: "2026-11-30",
+    image: {
+      folder: "kitchens",
+      base: "kitchen-06",
+      alt: "Kitchen cabinetry with a tall storage wall beside a marble island"
+    },
+    relatedLinks: [
+      {
+        href: "/services/kitchens",
+        label: "Bespoke kitchen and pantry cabinetry in Dubai"
+      },
+      {
+        href: "https://havenly.ae/interior-organizing/kitchen/",
+        label: "Havenly’s kitchen organising service"
+      },
+      {
+        href: "/blog/kitchen-cabinet-scope-checklist-dubai",
+        label: "What to agree when the kitchen cabinetry scope crosses into other trades"
+      }
+    ],
+    sections: [
+      {
+        heading: "Give the workshop the weight and the way you use it",
+        paragraphs: [
+          "Plan a pantry cabinet around what you lift every day. A heavy mixer that comes out each morning belongs near a usable work surface. A machine you use twice a year can live elsewhere. Mark each item as stored only or used in place before you choose the cabinet layout.",
+          "List the make, model, dimensions and weight of each appliance. Ask the workshop to account for bowls, attachments and anything else sharing the shelf. If you want a pull-out or a lift, confirm the rating of the complete support and fixing arrangement, including what happens when the shelf is extended."
+        ]
+      },
+      {
+        heading: "Open the door on the drawing",
+        paragraphs: [
+          "A coffee machine can fit neatly into a cupboard and still be awkward to refill. Show how its water tank or lid opens, where the cable goes and where the machine can be pulled forward for cleaning. Draw the cabinet door and the appliance in their working positions.",
+          "For anything used inside the cabinet, give the joiner and electrical trade the manufacturer’s instructions. Ask them to confirm ventilation, clearances and access to power. If the model needs more clearance than the cabinet allows, choose another location before manufacture."
+        ]
+      },
+      {
+        heading: "Decide what belongs at easy reach",
+        paragraphs: [
+          "Sketch a shelf for the mixer and bowl, a nearby drawer for tools and a higher shelf for lightweight spare items. Open an adjoining door or drawer at the same time on the drawing and check the aisle stays usable.",
+          "Bring the appliance list and a photo of a typical morning setup when discussing bespoke cabinetry. If the purpose of each shelf is still unclear, a kitchen organising session with Havenly can help you map the items you actually use before committing to fixed fittings."
+        ]
+      }
+    ]
+  },
+  {
     slug: "measure-fitted-wardrobe-uneven-room-dubai",
     title: "What to measure before ordering a fitted wardrobe for an uneven room",
     description: "Measure ceiling height, wall width, skirting and access before ordering a fitted wardrobe for an uneven room in Dubai.",
