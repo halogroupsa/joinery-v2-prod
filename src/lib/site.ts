@@ -30,7 +30,8 @@ export const SITE = {
   },
   facility: "15,000 sq.ft. joinery facility in Al Quoz, Dubai",
   social: {
-    instagram: "https://instagram.com/joinery.ae",
+    facebook: "https://www.facebook.com/profile.php?id=61589105293207",
+    instagram: "https://www.instagram.com/joinery.ae/",
     linkedin: "https://linkedin.com/company/joinery-ae",
   },
   stats: {

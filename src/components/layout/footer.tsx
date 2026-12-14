@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram } from "lucide-react";
 import { IN_HOUSE_PATH } from "@/data/projects";
 import { MAINTENANCE_HREF } from "@/data/maintenance";
 import { SITE, PRODUCTS, productHref } from "@/lib/site";
@@ -92,6 +92,24 @@ export function Footer() {
             >
               Start a project <ArrowUpRight size={15} />
             </a>
+            <ul className="mt-8 flex items-center gap-3" aria-label="Follow Joinery.ae">
+              {[
+                { label: "Facebook", href: SITE.social.facebook, Icon: Facebook },
+                { label: "Instagram", href: SITE.social.instagram, Icon: Instagram },
+              ].map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Joinery.ae on ${label}`}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-paper/20 text-paper/70 transition-colors hover:border-accent-soft hover:text-accent-soft"
+                  >
+                    <Icon size={17} strokeWidth={1.6} aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
