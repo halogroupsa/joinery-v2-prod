@@ -1,9 +1,204 @@
 export const blogPosts = [
   {
+    slug: "do-fluted-wall-panels-reduce-echo",
+    title: "Do fluted wall panels reduce echo? What actually quietens a room",
+    description: "Fluted panels look acoustic, but most do little for echo on their own. Learn what absorbs sound, where to place it and what test data to ask for.",
+    publishedAt: "2026-12-15",
+    author: "Ansar",
+    image: {
+      folder: "feature_walls",
+      base: "slatted-timber-acoustic-wall",
+      alt: "Slatted timber acoustic wall with vertical battens over a dark backing"
+    },
+    relatedLinks: [
+      { href: "/services/wall-panels", label: "Wall panelling and acoustic panels in Dubai" },
+      { href: "/services/wood-ceilings", label: "Slatted and acoustic wood ceilings" },
+      { href: "/services/feature-walls", label: "Feature walls with concealed access and lighting" }
+    ],
+    sections: [
+      {
+        heading: "Why the room sounds loud in the first place",
+        paragraphs: [
+          "Marble floors, glass walls, plastered ceilings and very little soft furniture. It describes a lot of Dubai villas, majlis rooms and new offices, and it is exactly why voices bounce around them. Sound hits a hard surface, reflects, and keeps reflecting until it fades. When that takes too long, conversation turns tiring and a dinner for eight sounds like a restaurant.",
+          "Try a simple test. Stand in the middle of the room and clap once. A long, ringing tail means the room needs absorption. A fast, rattling flutter usually means two hard, parallel surfaces are passing the sound back and forth. Both are worth describing to whoever designs the panels, because they lead to different placements."
+        ]
+      },
+      {
+        heading: "Absorbing echo is not the same as soundproofing",
+        paragraphs: [
+          "Acoustic panels change how sound behaves inside a room. They will not stop your neighbour’s television or the noise from the corridor. Blocking sound between spaces relies on mass, airtight construction and sealed gaps in the wall, door and ceiling. That is a separate scope of work, and often a different trade.",
+          "Be clear about which problem you are solving before you look at finishes. If the complaint is that the meeting room can be heard from reception, a panelled wall inside the meeting room will make it sound better for the people inside, but it will not keep the conversation private."
+        ]
+      },
+      {
+        heading: "What a fluted panel does on its own",
+        paragraphs: [
+          "A fluted panel made from solid timber or MDF and fixed flat to the wall is still a hard, reflective surface. The grooves break up some of the higher frequencies, which can soften a harsh edge, but the panel absorbs very little. It looks acoustic because so many acoustic products use a similar rhythm. That resemblance is where a lot of disappointment starts.",
+          "None of that makes fluted panelling a bad choice. It adds texture, hides joints and gives a long wall some depth. Just choose it for the look, and treat the acoustics separately if the room actually needs it."
+        ]
+      },
+      {
+        heading: "What makes a panel genuinely acoustic",
+        paragraphs: [
+          "Absorption comes from porous material that sound can enter and lose energy in. In joinery, that usually means timber slats mounted on an acoustic felt backing, perforated or slotted veneer panels with mineral wool behind, or fabric-wrapped panels. An air gap behind the panel can improve performance at lower frequencies, so the fixing detail matters as much as the face.",
+          "Ask for the tested sound absorption of the assembly you are buying, mounted the way it will be installed. Suppliers often quote a noise reduction coefficient (NRC) or an absorption class from A to E under ISO 11654, with A absorbing the most. A figure for the backing alone or for a different mounting depth does not tell you how your wall will perform."
+        ],
+        table: {
+          caption: "Common panel types and how they handle echo",
+          columns: ["Panel type", "Effect on echo"],
+          rows: [
+            ["Fluted timber or MDF fixed to the wall", "Mostly reflective. Adds texture and slightly softens high frequencies."],
+            ["Timber slats on acoustic felt", "Absorbs through the gaps between slats. Performance depends on gap width, felt and any cavity behind."],
+            ["Perforated or slotted veneer panel with mineral wool", "Looks like a plain timber wall and can absorb well. Ask for test data for the exact perforation pattern."],
+            ["Fabric-wrapped panel", "Typically strong absorption across speech frequencies. Fabric choice affects cleaning and fire performance."]
+          ]
+        }
+      },
+      {
+        heading: "Where to put it, and how much you need",
+        paragraphs: [
+          "Placement matters more than a single impressive feature wall. Treat the surfaces where sound first reflects towards people: the wall opposite a sofa, the area around a dining or meeting table, or one of a pair of parallel walls that cause flutter. In offices and high-ceilinged rooms, the ceiling is often the most effective surface to treat, and an acoustic wood ceiling can do the job without taking any wall space.",
+          "For a commercial interior, check the fire performance requirements for wall and ceiling linings with the project consultant before you choose a material. Plan access panels for any valves, sensors or AV equipment behind the wall too. Then send the workshop room dimensions, photos of each wall and the ceiling, and a short note about what bothers you most. That gives the team enough to suggest a layout before anyone talks about finishes."
+        ]
+      }
+    ]
+  },
+  {
+    slug: "sliding-vs-hinged-wardrobe-doors",
+    title: "Sliding or hinged wardrobe doors: which suits your bedroom?",
+    description: "Compare sliding and hinged wardrobe doors by floor space, access, depth, tracks and internal layout before you approve a fitted wardrobe design.",
+    publishedAt: "2026-12-15",
+    author: "Ansar",
+    image: {
+      folder: "wardrobes",
+      base: "services-joinery-wardrobes-hindged-wardrobes",
+      alt: "Floor-to-ceiling hinged wardrobe doors in grey with long bar handles"
+    },
+    relatedLinks: [
+      { href: "/services/wardrobes", label: "Custom fitted and walk-in wardrobes in Dubai" },
+      { href: "/blog/measure-fitted-wardrobe-uneven-room-dubai", label: "What to measure before ordering a fitted wardrobe for an uneven room" },
+      { href: "https://havenly.ae/interior-organizing/bedroom/", label: "Havenly’s bedroom and wardrobe organising service" }
+    ],
+    sections: [
+      {
+        heading: "Start with the floor in front of the wardrobe",
+        paragraphs: [
+          "Most people pick a door style from photos. It is easier to decide on the floor. Put a strip of masking tape where the wardrobe front will sit, then mark how far a hinged door would swing into the room. If that arc runs into the bed, a bedside table or the bedroom door, you already have your answer for that section.",
+          "Sliding doors need no swing space, so they suit narrow rooms where the bed sits close to the wardrobe wall, or a corridor-style dressing area. Hinged doors suit rooms with a clear zone in front of the wardrobe, and they make sense wherever you want to stand in front of an open wardrobe and see everything at once."
+        ]
+      },
+      {
+        heading: "Think about what you see when the doors are open",
+        paragraphs: [
+          "A run of hinged doors opens the entire wardrobe. Sliding doors overlap, so with two doors you only reach about half of the interior at a time. That changes how the inside should be planned. Avoid putting a drawer stack directly behind the point where two sliding doors overlap, or you will be sliding doors back and forth every morning just to open one drawer.",
+          "Ask the workshop to draw the internal layout and the door positions on the same elevation. Hanging space, drawers and shelves should line up with the openings you can actually reach. With hinged doors, check that drawers and pull-out trays clear the hinges and the door edge when the door is opened only part way."
+        ]
+      },
+      {
+        heading: "Depth, tracks and the ceiling above",
+        paragraphs: [
+          "Sliding doors need extra depth for the track and the overlapping door panels. In a room where every centimetre counts, that can cost you hanging space or push the wardrobe further into the room. Ask for the overall depth of both options on the drawing, measured from the wall to the front of the doors.",
+          "Sliding systems are either top-hung or bottom-rolling. Top-hung doors leave a clean floor but need a solid fixing above, so mention any bulkhead, false ceiling or AC duct in that position. Bottom-rolling doors carry the weight on the floor track, which needs to be level and kept free of dust. For tall hinged doors, ask how many hinges are planned and how the panels are built to stay straight over their full height."
+        ]
+      },
+      {
+        heading: "Handles, mirrors and finishes",
+        paragraphs: [
+          "Sliding doors pass in front of each other, so projecting handles are out. Expect recessed pulls, an integrated profile or a handleless edge. Mirrored sliding doors are popular in Dubai apartments because they make a small room feel larger, but a large mirror or glass panel adds weight, and you should confirm the glass type and the track rating with the workshop.",
+          "Hinged doors give you the full range of handles, knobs and push-to-open fittings, and they make it easier to mix materials, such as a run of solid doors with a glass display section. Whichever style you choose, look at the finish sample in daylight and under the bedroom lighting before you approve it."
+        ]
+      },
+      {
+        heading: "A quick side-by-side",
+        paragraphs: [
+          "If you are still undecided, use the table below, then bring the room plan, photos and a rough list of what you need to hang, fold and store. Many bedrooms end up with a mix: hinged doors where there is space to open them and sliding doors along the tighter wall.",
+          "Bifold doors and open shelving are worth a look too. Bifolds need roughly half the swing space of a single hinged door. Open storage works in a dressing room where dust and light exposure are less of a concern."
+        ],
+        table: {
+          caption: "Sliding and hinged wardrobe doors compared",
+          columns: ["Question", "Sliding or hinged?"],
+          rows: [
+            ["Is there little floor space in front of the wardrobe?", "Sliding doors avoid the swing. Hinged doors need a clear arc."],
+            ["Do you want to see the whole wardrobe at once?", "Hinged doors open the full run. Sliding doors show part of it at a time."],
+            ["Is depth tight?", "Hinged doors usually take less depth. Sliding doors need room for the track."],
+            ["Is there a bulkhead or false ceiling above?", "Check the fixing for a top-hung sliding system before you choose it."],
+            ["Do you want projecting handles or mixed door materials?", "Hinged doors give more freedom. Sliding doors need recessed or flush pulls."]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    slug: "mdf-vs-plywood-cabinets-dubai",
+    title: "MDF, plywood or chipboard: which cabinet board suits a Dubai kitchen?",
+    description: "Compare MDF, moisture-resistant MDF, plywood and chipboard for kitchen and vanity cabinets in Dubai, and learn where water damage really starts.",
+    publishedAt: "2026-12-15",
+    author: "Ansar",
+    image: {
+      folder: "kitchens",
+      base: "kitchen-03",
+      alt: "Open-plan kitchen with veined splashback, wood-tone cabinets and dining table"
+    },
+    relatedLinks: [
+      { href: "/services/kitchens", label: "Bespoke kitchen cabinetry in Dubai" },
+      { href: "/services/bar-counters-vanities", label: "Made-to-measure vanity units and bar counters" },
+      { href: "/blog/kitchen-cabinet-scope-checklist-dubai", label: "Cabinet-only scope or full kitchen renovation: where is the handoff?" }
+    ],
+    sections: [
+      {
+        heading: "Where cabinets actually get wet in a Dubai home",
+        paragraphs: [
+          "People often worry about Dubai’s humidity when choosing cabinet boards. In an air-conditioned apartment, though, the room air is rarely what ruins a kitchen. The damage tends to start in a few specific places: the cabinet under the sink, the panel beside the dishwasher that catches steam when the door opens mid-cycle, the plinth where a mop goes back and forth, and the vanity top in a busy bathroom.",
+          "There is one real exception. A villa or holiday home closed for the summer with the AC switched off can fill with warm, humid air for weeks. If that describes your property, mention it to the workshop. Otherwise, plan for the wet spots rather than paying for one premium board throughout."
+        ]
+      },
+      {
+        heading: "What each board is good at",
+        paragraphs: [
+          "Every common board has a place in a well-made cabinet. The trouble starts when one is used everywhere because it was cheapest or because it was the one the salesperson preferred. Use the table as a starting point for the conversation with your joiner, then ask what they propose for each part of each cabinet.",
+          "Board names vary between suppliers, and quality varies within each type. A good plywood and a poor plywood can behave very differently, so ask for the product name or grade rather than accepting a generic description on the quotation."
+        ],
+        table: {
+          caption: "Common cabinet boards compared",
+          columns: ["Board", "Strengths and limits"],
+          rows: [
+            ["Standard MDF", "Very smooth and stable, which makes it ideal for painted and lacquered doors and routed profiles. It is heavy, and it swells at any raw edge that stays wet."],
+            ["Moisture-resistant MDF", "Made with resins that cope better with damp conditions. Often has a green-tinted core, but ask for the product data rather than relying on colour. It resists humidity, not standing water."],
+            ["Plywood", "Cross-laid veneers hold screws and hinges well and stay strong for their weight. Quality depends on the veneers and the glue, so ask about both."],
+            ["Marine-grade plywood", "Made to a higher standard for veneer quality and water-resistant glue. It is not waterproof on its own. Faces and edges still need sealing."],
+            ["Chipboard (melamine-faced)", "The most economical option and fine for dry carcasses. It holds screws less well and swells quickly once an edge gets wet."]
+          ]
+        }
+      },
+      {
+        heading: "The edges matter as much as the core",
+        paragraphs: [
+          "Water gets into a board through its edges and cut-outs far more often than through a sealed face. Check how every visible edge is banded, and ask specifically how the sink and hob cut-outs will be sealed before the worktop goes on. Those raw edges are hidden once the kitchen is finished, which is exactly why they get missed.",
+          "A few small details make a big difference. Cabinets standing on adjustable legs behind a removable plinth stay clear of floor water. A sink-base liner or tray catches a slow drip before it reaches the board. Sealant along the joint between worktop and splashback stops water from tracking down behind the cabinets. Ask which of these are included in your quotation."
+        ]
+      },
+      {
+        heading: "A sensible mix for a typical kitchen and bathroom",
+        paragraphs: [
+          "For many homes, a practical approach looks like this. Use a moisture-resistant board or quality plywood for the sink base, the dishwasher side panels and bathroom vanities. Use standard board where the cabinet stays dry, such as wall units away from the hob, pantry shelving and wardrobe interiors. Choose MDF for door fronts that will be painted or lacquered, because it gives the smoothest finish.",
+          "Ask the workshop to write the board, thickness and edge treatment for each cabinet on the drawing or schedule. It makes quotations easier to compare, and it gives you something concrete to check against if a problem ever appears."
+        ]
+      },
+      {
+        heading: "Questions to ask before you approve the quote",
+        paragraphs: [
+          "Which board and thickness are proposed for the carcass, shelves, back panels and doors? How are cut-outs and exposed edges sealed? Can you see an offcut of the actual board and edge banding? What does the warranty say about water damage, and what care does the workshop expect from you?",
+          "Bring the kitchen or bathroom layout, photos of the room and a note about how the space is used. A busy family kitchen and a rarely used show kitchen deserve different choices, and a good joiner will explain why."
+        ]
+      }
+    ]
+  },
+  {
     slug: "pantry-cabinet-heavy-appliance-storage-dubai",
     title: "Plan a pantry cabinet around heavy appliances and everyday reach",
     description: "Plan a Dubai pantry cabinet around appliance weight, reach, power and ventilation. Give the workshop the dimensions and operating requirements before fabrication.",
     publishedAt: "2026-11-30",
+    author: "Ansar",
     image: {
       folder: "kitchens",
       base: "kitchen-06",
@@ -52,6 +247,7 @@ export const blogPosts = [
     title: "What to measure before ordering a fitted wardrobe for an uneven room",
     description: "Measure ceiling height, wall width, skirting and access before ordering a fitted wardrobe for an uneven room in Dubai.",
     publishedAt: "2026-11-28",
+    author: "Ansar",
     image: {
       folder: "wardrobes",
       base: "services-joinery-wardrobes-builtin-wardrobes",
@@ -91,6 +287,7 @@ export const blogPosts = [
     title: "What to check before ordering a bespoke pedestal dining table in Dubai",
     description: "Plan a bespoke pedestal dining table around knee room, chair positions, tabletop support and delivery access before you approve the shop drawing.",
     publishedAt: "2026-11-27",
+    author: "Ansar",
     image: {
       folder: "residential_furniture",
       base: "dining-tables",
@@ -130,6 +327,7 @@ export const blogPosts = [
     title: "Cabinet-only scope or full kitchen renovation: where is the handoff?",
     description: "Compare cabinet-only quotes and full kitchen renovations in Dubai. Check who handles hardware, worktops, appliances, plumbing and rewiring.",
     publishedAt: "2026-11-26",
+    author: "Ansar",
     image: {
       folder: "kitchens",
       base: "kitchen-01",
@@ -173,14 +371,18 @@ export const blogPosts = [
           "Use this kitchen cabinet scope checklist to compare quotations. Add a named owner and a date beside each line. If two trades share an item, name the person who accepts the first trade’s work before the next one starts.",
           "Send the completed list with room photographs and appliance models when you contact the workshop. If the brief also involves strip-out, a new layout or several trades working across the room, ask Halo Interiors about managing the full kitchen renovation."
         ],
-        scopeRows: [
-          ["Cabinets and hardware", "Ask the workshop which cabinets, hinges, runners, handles and fitting work are quoted. Approve the schedule and drawings before manufacture."],
-          ["Worktop and splashback", "Name who measures, supplies and fits each. Agree who provides the sink and hob cut-out sizes and when templating can start."],
-          ["Appliances", "Record who provides model details, who fits the units and who connects and tests them after installation."],
-          ["Plumbing", "Confirm who moves or prepares water and waste points, then returns to connect and check the sink and dishwasher."],
-          ["Rewiring and lighting", "Identify who reviews new points and circuits, carries out the electrical work and signs off the agreed checks."],
-          ["Strip-out and room readiness", "Name who removes the old units, makes good the surfaces and confirms the finished levels and access before final measurement."]
-        ]
+        table: {
+          caption: "Kitchen cabinet scope checklist",
+          columns: ["Scope item", "What to agree"],
+          rows: [
+              ["Cabinets and hardware", "Ask the workshop which cabinets, hinges, runners, handles and fitting work are quoted. Approve the schedule and drawings before manufacture."],
+              ["Worktop and splashback", "Name who measures, supplies and fits each. Agree who provides the sink and hob cut-out sizes and when templating can start."],
+              ["Appliances", "Record who provides model details, who fits the units and who connects and tests them after installation."],
+              ["Plumbing", "Confirm who moves or prepares water and waste points, then returns to connect and check the sink and dishwasher."],
+              ["Rewiring and lighting", "Identify who reviews new points and circuits, carries out the electrical work and signs off the agreed checks."],
+              ["Strip-out and room readiness", "Name who removes the old units, makes good the surfaces and confirms the finished levels and access before final measurement."]
+          ]
+        }
       }
     ]
   },
@@ -189,6 +391,7 @@ export const blogPosts = [
     title: "Planning bespoke joinery in Dubai for 2027: what the workshop needs",
     description: "Prepare a bespoke joinery brief with room photos, retained finishes, appliance details and a clear plan for measurements and drawing approval.",
     publishedAt: "2026-11-25",
+    author: "Ansar",
     image: { folder: "common", base: "in-house-facility-v2", alt: "Joiners handling a curved timber panel in the Al Quoz workshop" },
     relatedLinks: [
       { href: "/about", label: "Joinery.ae workshop" },

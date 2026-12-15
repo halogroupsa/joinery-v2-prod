@@ -58,16 +58,40 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     ...section,
     id: `section-${index + 1}`,
   }));
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.publishedAt,
-    mainEntityOfPage: url,
-    image: `${SITE.url}${fallback}`,
-    author: { "@type": "Organization", name: SITE.name, url: `${SITE.url}/about` },
+  const publisher = {
+    "@type": "Organization",
+    name: SITE.name,
+    url: SITE.url,
+    logo: { "@type": "ImageObject", url: `${SITE.url}/joinery-logo.webp` },
   };
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.description,
+      datePublished: post.publishedAt,
+      dateModified: post.publishedAt,
+      inLanguage: "en-AE",
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      image: {
+        "@type": "ImageObject",
+        url: `${SITE.url}${fallback}`,
+        ...(dimensions ? { width: dimensions.width, height: dimensions.height } : {}),
+      },
+      author: { "@type": "Person", name: post.author },
+      publisher,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+        { "@type": "ListItem", position: 2, name: "Joinery guides", item: `${SITE.url}/blog` },
+        { "@type": "ListItem", position: 3, name: post.title, item: url },
+      ],
+    },
+  ];
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
@@ -87,7 +111,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                 </h1>
                 <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-paper/80">{post.description}</p>
                 <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-paper/75">
-                  <span className="font-semibold text-paper">{SITE.name}</span>
+                  <span className="font-semibold text-paper">By {post.author}</span>
                   <span aria-hidden="true" className="text-accent-soft">·</span>
                   <time dateTime={post.publishedAt}>{dateFormat.format(new Date(post.publishedAt))}</time>
                 </p>
@@ -136,20 +160,20 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                     {section.paragraphs.map((paragraph) => (
                       <p key={paragraph} className="text-md leading-[1.75] text-ink-soft">{paragraph}</p>
                     ))}
-                    {"scopeRows" in section && (
+                    {"table" in section && (
                       <table className="w-full table-fixed border border-rule text-left text-sm leading-relaxed">
-                        <caption className="sr-only">Kitchen cabinet scope checklist</caption>
+                        <caption className="sr-only">{section.table.caption}</caption>
                         <thead className="bg-paper-warm">
                           <tr>
-                            <th scope="col" className="w-[36%] p-3 sm:p-4">Scope item</th>
-                            <th scope="col" className="p-3 sm:p-4">What to agree</th>
+                            <th scope="col" className="w-[36%] p-3 sm:p-4">{section.table.columns[0]}</th>
+                            <th scope="col" className="p-3 sm:p-4">{section.table.columns[1]}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-rule">
-                          {section.scopeRows.map(([item, handoff]) => (
+                          {section.table.rows.map(([item, detail]) => (
                             <tr key={item}>
                               <th scope="row" className="break-words p-3 align-top font-semibold sm:p-4">{item}</th>
-                              <td className="break-words p-3 align-top text-ink-soft sm:p-4">{handoff}</td>
+                              <td className="break-words p-3 align-top text-ink-soft sm:p-4">{detail}</td>
                             </tr>
                           ))}
                         </tbody>
