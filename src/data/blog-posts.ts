@@ -2,6 +2,7 @@ export const blogPosts = [
   {
     slug: "do-fluted-wall-panels-reduce-echo",
     title: "Do fluted wall panels reduce echo? What actually quietens a room",
+    metaTitle: "Do Fluted Wall Panels Reduce Echo? An Acoustic Guide",
     description: "Fluted panels look acoustic, but most do little for echo on their own. Learn what absorbs sound, where to place it and what test data to ask for.",
     publishedAt: "2026-12-15",
     author: "Ansar",
@@ -66,6 +67,7 @@ export const blogPosts = [
   {
     slug: "sliding-vs-hinged-wardrobe-doors",
     title: "Sliding or hinged wardrobe doors: which suits your bedroom?",
+    metaTitle: "Sliding or Hinged Wardrobe Doors: Which Suits Your Room?",
     description: "Compare sliding and hinged wardrobe doors by floor space, access, depth, tracks and internal layout before you approve a fitted wardrobe design.",
     publishedAt: "2026-12-15",
     author: "Ansar",
@@ -131,6 +133,7 @@ export const blogPosts = [
   {
     slug: "mdf-vs-plywood-cabinets-dubai",
     title: "MDF, plywood or chipboard: which cabinet board suits a Dubai kitchen?",
+    metaTitle: "MDF, Plywood or Chipboard for Kitchen Cabinets in Dubai",
     description: "Compare MDF, moisture-resistant MDF, plywood and chipboard for kitchen and vanity cabinets in Dubai, and learn where water damage really starts.",
     publishedAt: "2026-12-15",
     author: "Ansar",
@@ -196,7 +199,8 @@ export const blogPosts = [
   {
     slug: "pantry-cabinet-heavy-appliance-storage-dubai",
     title: "Plan a pantry cabinet around heavy appliances and everyday reach",
-    description: "Plan a Dubai pantry cabinet around appliance weight, reach, power and ventilation. Give the workshop the dimensions and operating requirements before fabrication.",
+    metaTitle: "Pantry Cabinets for Heavy Appliances: Planning Guide",
+    description: "Plan a Dubai pantry cabinet around appliance weight, reach, power and ventilation, and give the workshop the dimensions and requirements before fabrication.",
     publishedAt: "2026-11-30",
     author: "Ansar",
     image: {
@@ -245,7 +249,8 @@ export const blogPosts = [
   {
     slug: "measure-fitted-wardrobe-uneven-room-dubai",
     title: "What to measure before ordering a fitted wardrobe for an uneven room",
-    description: "Measure ceiling height, wall width, skirting and access before ordering a fitted wardrobe for an uneven room in Dubai.",
+    metaTitle: "Measuring for a Fitted Wardrobe in an Uneven Room",
+    description: "Measure ceiling height, wall width, skirting, out-of-square corners and access before ordering a fitted wardrobe for an uneven room in Dubai.",
     publishedAt: "2026-11-28",
     author: "Ansar",
     image: {
@@ -285,6 +290,7 @@ export const blogPosts = [
   {
     slug: "bespoke-pedestal-dining-table-dubai",
     title: "What to check before ordering a bespoke pedestal dining table in Dubai",
+    metaTitle: "Bespoke Pedestal Dining Tables in Dubai: What to Check",
     description: "Plan a bespoke pedestal dining table around knee room, chair positions, tabletop support and delivery access before you approve the shop drawing.",
     publishedAt: "2026-11-27",
     author: "Ansar",
@@ -325,6 +331,7 @@ export const blogPosts = [
   {
     slug: "kitchen-cabinet-scope-checklist-dubai",
     title: "Cabinet-only scope or full kitchen renovation: where is the handoff?",
+    metaTitle: "Cabinet-Only Scope or Full Kitchen Renovation?",
     description: "Compare cabinet-only quotes and full kitchen renovations in Dubai. Check who handles hardware, worktops, appliances, plumbing and rewiring.",
     publishedAt: "2026-11-26",
     author: "Ansar",
@@ -389,6 +396,7 @@ export const blogPosts = [
   {
     slug: "bespoke-joinery-brief-dubai",
     title: "Planning bespoke joinery in Dubai for 2027: what the workshop needs",
+    metaTitle: "Planning Bespoke Joinery in Dubai: A Workshop Brief",
     description: "Prepare a bespoke joinery brief with room photos, retained finishes, appliance details and a clear plan for measurements and drawing approval.",
     publishedAt: "2026-11-25",
     author: "Ansar",

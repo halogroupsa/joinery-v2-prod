@@ -18,3 +18,11 @@
 
 /*.webp
   Cache-Control: public, max-age=2592000
+
+# The Pages project's own hostnames serve the same build as joinery.ae. Keep them
+# out of search; joinery.ae itself does not match these patterns.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

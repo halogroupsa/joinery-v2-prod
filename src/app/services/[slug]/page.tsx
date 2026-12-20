@@ -9,7 +9,8 @@ import { GALLERY_ITEMS } from "@/data/gallery";
 import { JOINERY_PAGES, getJoineryPage } from "@/data/joinery-pages";
 import { imageMeta } from "@/lib/images";
 import { SITE, productHref } from "@/lib/site";
-import { BUSINESS_SCHEMA, socialMeta } from "@/lib/seo";
+import { BUSINESS_SCHEMA, pageTitle, socialMeta } from "@/lib/seo";
+import { MAINTENANCE_HREF } from "@/data/maintenance";
 import { SERVICE_GUIDES } from "@/data/service-guides";
 import { ServiceSpecification, ServiceProcess, ServiceScope } from "@/components/sections/service-guide";
 import { ProjectQuote } from "@/components/sections/project-quote";
@@ -17,6 +18,24 @@ import { serviceProcess } from "@/data/service-process";
 import { FAQ } from "@/components/sections/faq";
 
 type Props = { params: Promise<{ slug: string }> };
+
+/* Each page links to three neighbours that a buyer of that item also looks at.
+   Taking the first three of JOINERY_PAGES sent every page's links to wardrobes,
+   kitchens and doors and left TV units, feature walls and the rest with almost no
+   internal links (Google listed them as "Discovered – currently not indexed"). */
+const RELATED: Record<string, string[]> = {
+  wardrobes: ["tv-units", "residential-furniture", "doors"],
+  kitchens: ["bar-counters-vanities", "tv-units", "wall-panels"],
+  doors: ["wall-panels", "feature-walls", "wood-ceilings"],
+  "wall-panels": ["feature-walls", "tv-units", "wood-ceilings"],
+  "wood-ceilings": ["wall-panels", "doors", "reception-desks"],
+  "tv-units": ["feature-walls", "wall-panels", "residential-furniture"],
+  "feature-walls": ["tv-units", "wall-panels", "reception-desks"],
+  "reception-desks": ["office-furniture", "feature-walls", "wall-panels"],
+  "bar-counters-vanities": ["kitchens", "feature-walls", "tv-units"],
+  "office-furniture": ["reception-desks", "wall-panels", "tv-units"],
+  "residential-furniture": ["tv-units", "wardrobes", "feature-walls"],
+};
 
 export function generateStaticParams() {
   return JOINERY_PAGES.map(({ slug }) => ({ slug }));
@@ -27,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return {};
 
   return {
-    title: page.seoTitle,
+    title: pageTitle(page.seoTitle),
     description: page.description,
     alternates: { canonical: `${SITE.url}${productHref(page.slug)}` },
     ...socialMeta({
@@ -44,7 +63,9 @@ export default async function JoineryDetailPage({ params }: Props) {
   if (!page) notFound();
   const guide = SERVICE_GUIDES[page.slug];
 
-  const related = JOINERY_PAGES.filter((item) => item.slug !== page.slug).slice(0, 3);
+  const related = (RELATED[page.slug] ?? [])
+    .map((slug) => JOINERY_PAGES.find((item) => item.slug === slug))
+    .filter((item): item is (typeof JOINERY_PAGES)[number] => Boolean(item));
   const portfolioItems = GALLERY_ITEMS.filter((item) => item.categorySlug === page.slug).slice(0, 6);
   const portfolioHref = `/portfolio?cat=${page.slug}#photo-gallery`;
   const portfolioImages = portfolioItems.map((item) => {
@@ -227,6 +248,17 @@ export default async function JoineryDetailPage({ params }: Props) {
             <div>
               <p className="eyebrow">Explore the workshop</p>
               <h2 className="mt-5 text-fluid-3xl">More bespoke joinery.</h2>
+              <p className="section-lede mt-4 max-w-[60ch] text-ink-soft">
+                Every piece is made in{" "}
+                <Link href="/about" className="underline underline-offset-4 hover:text-ink">
+                  our joinery factory in Al Quoz
+                </Link>
+                . For work on existing cabinets, doors or furniture, see{" "}
+                <Link href={MAINTENANCE_HREF} className="underline underline-offset-4 hover:text-ink">
+                  carpentry and furniture repair in Dubai
+                </Link>
+                .
+              </p>
             </div>
             <Link href="/portfolio" className="btn-ghost">View the portfolio <ArrowUpRight size={16} /></Link>
           </div>

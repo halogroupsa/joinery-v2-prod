@@ -3,10 +3,10 @@ import { MessageCircle, Phone, Mail, MapPin, Clock } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { ContactForm } from "@/components/interactive/contact-form";
 import { SITE, QUOTATION_TERMS } from "@/lib/site";
-import { socialMeta } from "@/lib/seo";
+import { BUSINESS_SCHEMA, breadcrumbSchema, pageTitle, socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Request a Joinery Quote in Dubai",
+  title: pageTitle("Joinery Quote Dubai | Contact Our Al Quoz Workshop"),
   description:
     "Request a free joinery consultation and quote in Dubai. Share your brief by phone, WhatsApp or email for a site visit, scope review and itemised proposal.",
   alternates: { canonical: `${SITE.url}/contact` },
@@ -44,9 +44,39 @@ const CHANNELS = [
   },
 ];
 
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${SITE.url}/contact#webpage`,
+      url: `${SITE.url}/contact`,
+      name: "Request a joinery quote in Dubai",
+      inLanguage: "en-AE",
+      about: { "@id": BUSINESS_SCHEMA["@id"] },
+    },
+    {
+      ...BUSINESS_SCHEMA,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: SITE.phoneE164,
+        email: SITE.email,
+        areaServed: "AE",
+        availableLanguage: ["English"],
+      },
+    },
+    breadcrumbSchema([{ name: "Contact", path: "/contact" }]),
+  ],
+};
+
 export default function ContactPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+      />
       <PageHero
         crumb="Contact"
         eyebrow="Request a joinery quote in Dubai"
@@ -102,6 +132,17 @@ export default function ContactPage() {
               <p className="flex items-center gap-2 eyebrow">
                 <MapPin size={15} aria-hidden /> Free initial consultation
               </p>
+              <address className="section-lede mt-4 not-italic text-ink">
+                Joinery.ae, Halo&apos;s joinery workshop
+                <br />
+                {SITE.address.line1}, Dubai
+                <br />
+                {SITE.address.line2}, {SITE.address.country}
+                <br />
+                <a href={SITE.google.mapsUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                  Open in Google Maps
+                </a>
+              </address>
               <p className="section-lede mt-4 text-ink-soft">Contact the team to confirm the meeting or site-survey location, current visiting hours and appointment availability before travelling.</p>
               <p className="section-lede mt-4 text-ink-soft">{QUOTATION_TERMS.consultation}</p>
               <p className="section-lede mt-4 text-ink-soft">{QUOTATION_TERMS.additionalServices}</p>

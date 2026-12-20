@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { BlogArchivePage, blogArchiveMetadata } from "@/components/blog-archive-page";
 import { archivePages, archivePageFromPath } from "@/lib/archive-pagination";
 import { blogPosts } from "@/data/blog-posts";
-import { socialMeta } from "@/lib/seo";
+import { socialMeta, pageTitle } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { srcsetFor, imageMeta } from "@/lib/images";
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const image = { url: fallback, width: dimensions?.width ?? 1200, height: dimensions?.height ?? 800, alt, type: "image/webp" };
   const social = socialMeta({ image, path, title: post.title, description: post.description });
   return {
-    title: post.title,
+    title: pageTitle(post.metaTitle),
     description: post.description,
     alternates: { canonical: `${SITE.url}${path}` },
     ...social,

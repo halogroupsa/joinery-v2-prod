@@ -19,12 +19,12 @@ import { GoogleTagManagerNoScript, GoogleTags } from "@/components/analytics/goo
    mid-sentence in results; the search snippet gets its own ~155-character line
    that opens on the homepage's target phrase, "joinery company dubai". */
 const HOME_DESCRIPTION =
-  "Joinery company in Dubai with its own Al Quoz factory. Custom wardrobes, kitchen cabinets, doors and wall panelling, designed, made and installed in-house.";
+  "Joinery company in Dubai with its own Al Quoz factory. Fitted wardrobes, kitchen cabinets, doors and wall panelling, made and installed by Halo since 1996.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Joinery Company Dubai | Bespoke Wardrobes, Kitchens & Woodwork",
+    default: "Joinery Company Dubai | Fitted Wardrobes, Kitchens & Doors",
     template: `%s · ${SITE.name}`,
   },
   description: HOME_DESCRIPTION,

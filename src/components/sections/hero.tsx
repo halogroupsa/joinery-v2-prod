@@ -139,12 +139,12 @@ export function Hero() {
         </p>
 
         <h1 className="display-title max-w-[20ch] text-fluid-hero font-normal text-paper">
-          Bespoke joinery in Dubai, built around your room.
+          Joinery company in Dubai, with its own Al Quoz factory.
         </h1>
 
         <p className="mt-6 max-w-[46ch] text-base leading-relaxed text-paper/75 md:text-lg">
-          A joinery company in Dubai for custom wardrobes, kitchen cabinets, doors and
-          bespoke woodwork — designed, made and installed from Al Quoz.
+          Fitted wardrobes, kitchen cabinets, doors and bespoke woodwork, designed, made
+          and installed by our own team. Halo&apos;s joinery workshop, in Dubai since 1996.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">

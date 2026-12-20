@@ -8,9 +8,10 @@ import {
   PROJECTS,
   projectPath,
 } from "@/data/projects";
-import { productHref } from "@/lib/site";
+import { productHref, SITE } from "@/lib/site";
+import { BUSINESS_ID } from "@/lib/seo";
 import { ProjectGallery } from "@/components/projects/project-gallery";
-import { photoKey } from "@/components/projects/project-image";
+import { photoKey, projectPhotoUrl } from "@/components/projects/project-image";
 import { ProjectCard, ProjectContact, ProjectFacts, ProjectLead, ProjectHero } from "@/components/projects/project-layout";
 import { projectMetadata } from "@/components/projects/project-metadata";
 import styles from "@/components/projects/projects.module.css";
@@ -56,8 +57,29 @@ export default async function CaseStudyPage({ params }: Props) {
   const otherProjects = PROJECTS.filter((item) => item !== project);
   const related = [...new Set([...neighbours, ...similarProjects, ...otherProjects])].slice(0, 2);
 
+  const caseStudySchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${SITE.url}${projectPath(project)}#case-study`,
+    name: project.headline,
+    description: project.intro,
+    url: `${SITE.url}${projectPath(project)}`,
+    genre: project.kind,
+    about: project.scope,
+    inLanguage: "en-AE",
+    ...(project.location
+      ? { locationCreated: { "@type": "Place", name: `${project.location}, Dubai`, address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" } } }
+      : {}),
+    creator: { "@id": BUSINESS_ID },
+    image: `${SITE.url}${projectPhotoUrl(cover)}`,
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudySchema).replace(/</g, "\\u003c") }}
+      />
       <article>
         <ProjectHero
           title={project.headline}

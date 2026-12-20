@@ -31,7 +31,7 @@ const STEPS = [
   {
     n: "04",
     title: "Fabricate in-house",
-    body: "Your joinery is cut, assembled and finished in our Al Quoz facility on European machinery, under full quality control.",
+    body: "Your joinery is cut, assembled and finished in our Al Quoz facility on our own CNC and edge-banding machinery, under full quality control.",
     folder: "portraits",
     base: "j12",
     alt: "Joiners assembling cabinet carcasses",

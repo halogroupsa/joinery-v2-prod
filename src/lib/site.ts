@@ -12,7 +12,8 @@ export const QUOTATION_TERMS = {
 
 export const SITE = {
   name: "Joinery.ae",
-  legalName: "Halo Joinery",
+  /** Name on the workshop uniforms and signage; Joinery.ae is the trading website. */
+  alternateName: "Halo Joinery",
   tagline: "Bespoke In-House Joinery, Dubai",
   description:
     "Bespoke joinery for homes and commercial interiors in Dubai. Discuss custom wardrobes, kitchens, doors, wall panels and architectural furniture, with materials, manufacture and installation defined in your quotation.",
@@ -23,7 +24,7 @@ export const SITE = {
   whatsappUrl: "https://wa.me/971559693009",
   email: "hello@joinery.ae",
   address: {
-    line1: "Marabea Street, Al Quoz 1",
+    line1: "Warehouse 7, Al Marabea' Street, Al Quoz 1",
     line2: "P.O. Box 26800",
     city: "Dubai",
     country: "United Arab Emirates",
@@ -34,11 +35,33 @@ export const SITE = {
     instagram: "https://www.instagram.com/joinery.ae/",
     linkedin: "https://linkedin.com/company/joinery-ae",
   },
+  /* Group figures, kept identical to halo.ae (src/data/faqs-cms-static-data.ts and
+     src/lib/reviews.ts in halo-ae-next). Change them there and here together. */
   stats: {
-    years: 25,
-    projects: 1000,
-    team: 200,
+    foundedYear: 1996,
+    years: 30,
+    projects: 1200,
+    facilitySqft: 15000,
   },
+  warranty: {
+    joineryYears: 10,
+    workmanshipYears: 1,
+    summary:
+      "Kitchens, wardrobes and fitted joinery made in our Al Quoz workshop carry a 10-year warranty, and general workmanship carries a 1-year warranty. The written terms, exclusions and care requirements are set out in your project contract.",
+  },
+  /** The Halo group business the workshop belongs to (same Google listing, address and phone). */
+  parent: {
+    name: "HALO Interiors LLC",
+    url: "https://halo.ae",
+  },
+  google: {
+    rating: 4.8,
+    reviewCount: 72,
+    /** Checked on Google Maps, 20 Dec 2026 (HALO Interiors LLC listing). */
+    verifiedOn: "2026-12-20",
+    mapsUrl: "https://maps.google.com/?cid=15375030162931696848",
+  },
+  geo: { latitude: 25.1340215, longitude: 55.2276621 },
 } as const;
 
 export const NAV_MAIN = [
@@ -70,7 +93,7 @@ export const PRODUCTS: ProductCategory[] = [
     title: "Kitchens",
     short: "Modular & handcrafted",
     description:
-      "Luxury modular and handcrafted kitchens manufactured in-house with precision engineering and premium European hardware.",
+      "Luxury modular and handcrafted kitchens manufactured in-house with precision engineering and hardware specified for each project.",
     folder: "kitchens",
   },
   {
@@ -170,7 +193,7 @@ export const FAQ_HOME = [
   },
   {
     q: "Do you provide a warranty on joinery work?",
-    a: "Ask for the written workmanship and component warranty terms with your project quotation. The coverage, duration, exclusions and care requirements depend on the specification and contract; performance claims apply only to the materials and systems specified.",
+    a: "Yes. Kitchens, wardrobes and fitted joinery made in our Al Quoz workshop carry a 10-year warranty, and general workmanship carries a 1-year warranty. The written terms, exclusions and care requirements are set out in your project contract.",
   },
   {
     q: "Do you repair and maintain existing joinery?",

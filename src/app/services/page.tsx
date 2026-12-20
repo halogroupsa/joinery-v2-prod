@@ -7,11 +7,11 @@ import { SmartImage } from "@/components/ui/smart-image";
 import { JOINERY_PAGES } from "@/data/joinery-pages";
 import { MAINTENANCE_HREF } from "@/data/maintenance";
 import { SITE, productHref } from "@/lib/site";
-import { socialMeta } from "@/lib/seo";
+import { BUSINESS_SCHEMA, breadcrumbSchema, pageTitle, socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Joinery Services in Dubai | Custom Woodwork Made In-House",
-  description: "Joinery services in Dubai: wardrobes, kitchens, doors, wall panelling, reception desks and custom furniture made in our Al Quoz workshop, plus joinery repairs.",
+  title: pageTitle("Bespoke Joinery Dubai | Custom Joinery Services"),
+  description: "Bespoke and custom joinery in Dubai: wardrobes, kitchen cabinets, doors, panelling, desks and furniture made in our Al Quoz joinery factory, plus repairs.",
   alternates: { canonical: `${SITE.url}/services` },
   ...socialMeta({
     key: "services",
@@ -22,14 +22,40 @@ export const metadata: Metadata = {
   }),
 };
 
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITE.url}/services#webpage`,
+      url: `${SITE.url}/services`,
+      name: "Bespoke and custom joinery services in Dubai",
+      inLanguage: "en-AE",
+      about: { "@id": BUSINESS_SCHEMA["@id"] },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: [
+          ...JOINERY_PAGES.map((page) => ({ name: `${page.name} in Dubai`, url: `${SITE.url}${productHref(page.slug)}` })),
+          { name: "Carpentry and furniture repair in Dubai", url: `${SITE.url}${MAINTENANCE_HREF}` },
+        ].map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
+      },
+    },
+    breadcrumbSchema([{ name: "Joinery services", path: "/services" }]),
+  ],
+};
+
 export default function JoineryIndexPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+      />
       <PageHero
         crumb="Joinery services"
-        eyebrow="Joinery services in Dubai"
+        eyebrow="Bespoke & custom joinery in Dubai"
         title="Designed for the room. Made in our workshop."
-        intro="From one-off furniture to full villa and commercial joinery packages, each piece is designed, fabricated and installed by our own team in Dubai."
+        intro="Bespoke joinery from Halo's joinery factory in Al Quoz, Dubai: from one-off furniture to full villa and commercial joinery packages, each piece is designed, made and installed by our own team."
         image={{ folder: "common", base: "in-house-facility-v2", alt: "Joinery.ae in-house workshop in Al Quoz, Dubai" }}
       />
       <section className="section bg-paper">

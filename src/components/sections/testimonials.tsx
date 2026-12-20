@@ -1,21 +1,28 @@
+import { ArrowUpRight } from "lucide-react";
+import { SITE } from "@/lib/site";
+
+/* Real Google reviews from the HALO Interiors LLC listing (the workshop's Google
+   profile), taken from its "joinery work" topic on 20 Dec 2026. Quoted word for
+   word; "…" marks where a review was shortened. Months are approximate, read from
+   Google's "5 months ago" / "8 months ago" labels. Replace, never rewrite. */
 const TESTIMONIALS = [
   {
     quote:
-      "The craftsmanship exceeded all expectations. Every detail of our fitted wardrobes is absolutely perfect.",
-    name: "Sarah Mitchell",
-    detail: "Fitted Wardrobes — Villa, Dubai",
+      "They did the joinery work for our villa renovation. Vanities, mirrors, tv units, wardrobes and doors all done to an extremely high standard. … Very quick production, and always willing to go above and beyond to make sure everything was perfect.",
+    name: "Craig Fowler",
+    detail: "Google review · July 2026",
   },
   {
     quote:
-      "From design to installation, the team was professional and meticulous. Our kitchen is now the heart of our home.",
-    name: "James Al-Rashid",
-    detail: "Kitchen Cabinetry — Penthouse, Abu Dhabi",
+      "I had the opportunity to coordinate with Ansar and the joinery team on a project involving kitchens, wardrobes and cabinetries, and their level of precision was impressive. … Deliveries were on time, and the finishing met high-end project standards.",
+    name: "Sam Joseph Thomas E C",
+    detail: "Google review · April 2026 · Contractor",
   },
   {
     quote:
-      "Incredible attention to detail. The wall paneling transformed our office into something truly remarkable.",
-    name: "Elena Vasquez",
-    detail: "Wall Paneling — Commercial Office",
+      "The joinery work, especially in the wardrobes and kitchen, is of exceptional quality. Everything feels premium and well thought out.",
+    name: "Fatima Shekh",
+    detail: "Google review · April 2026 · Villa",
   },
 ];
 
@@ -25,9 +32,11 @@ export function Testimonials() {
       <div className="container-wide">
         {/* Header */}
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow reveal">Testimonials</p>
+          <p className="eyebrow reveal">
+            {SITE.google.rating} on Google · {SITE.google.reviewCount} reviews
+          </p>
           <h2 className="reveal mt-5 text-fluid-3xl text-balance" data-delay="1">
-            Client Stories
+            What clients say about Halo&apos;s joinery
           </h2>
         </div>
 
@@ -47,6 +56,16 @@ export function Testimonials() {
             </li>
           ))}
         </ul>
+        <p className="mt-10 text-center">
+          <a
+            href={SITE.google.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-link"
+          >
+            Read all {SITE.google.reviewCount} reviews of HALO Interiors on Google <ArrowUpRight size={15} aria-hidden />
+          </a>
+        </p>
       </div>
     </section>
   );

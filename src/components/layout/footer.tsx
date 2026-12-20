@@ -23,6 +23,16 @@ export function Footer() {
             <p className="section-lede mt-6 max-w-xs text-paper/65">
               {SITE.description}
             </p>
+            <p className="mt-6 text-sm text-paper/65">
+              Halo&apos;s joinery workshop, part of{" "}
+              <a href={SITE.parent.url} className="underline underline-offset-4 hover:text-paper">
+                Halo Interiors
+              </a>
+              , in Dubai since {SITE.stats.foundedYear}.
+            </p>
+            <address className="mt-3 text-sm not-italic text-paper/65">
+              {SITE.address.line1}, Dubai, {SITE.address.country}
+            </address>
             <p className="mt-6 text-xs uppercase tracking-[0.22em] text-accent-soft">
               Measured to your space. Specified in writing.
             </p>
@@ -117,6 +127,10 @@ export function Footer() {
           <p>
             © {year} {SITE.name}. Bespoke joinery, crafted in Dubai.
           </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            <li><Link href="/privacy-policy" className="transition-colors hover:text-paper">Privacy Policy</Link></li>
+            <li><Link href="/terms-and-conditions" className="transition-colors hover:text-paper">Terms and Conditions</Link></li>
+          </ul>
           <p className="font-mono uppercase tracking-[0.2em]">Digital Experience by Designs Frontier</p>
         </div>
       </div>

@@ -15,7 +15,7 @@ import {
   REPAIR_STEPS,
 } from "@/data/maintenance";
 import { SITE, productHref } from "@/lib/site";
-import { BUSINESS_SCHEMA, socialMeta } from "@/lib/seo";
+import { BUSINESS_SCHEMA, socialMeta, pageTitle } from "@/lib/seo";
 import { ProcessCards } from "@/components/sections/process-cards";
 
 const REPAIR_PROCESS_IMAGES = [
@@ -39,9 +39,9 @@ const REPAIR_PROCESS_IMAGES = [
    should own outright given the workshop is in Al Quoz. The zero-volume
    phrases stay in the body for semantic coverage; they just lose the title. */
 export const metadata: Metadata = {
-  title: "Carpenter Dubai | Furniture Repair & Carpentry Services",
+  title: pageTitle("Carpenter Dubai | Furniture Repair & Carpentry Services"),
   description:
-    "Carpenter in Dubai for furniture repair and carpentry services from our Al Quoz workshop. Wardrobe, cabinet and door repairs, including joinery others installed.",
+    "Carpenter in Dubai for furniture repair and carpentry services from our Al Quoz workshop: wardrobe, cabinet and door repairs, including joinery others fitted.",
   alternates: { canonical: `${SITE.url}${MAINTENANCE_HREF}` },
   ...socialMeta({
     key: "maintenance-repair",

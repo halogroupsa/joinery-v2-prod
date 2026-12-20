@@ -15,7 +15,7 @@ const POINTS = [
   },
   {
     n: "02",
-    title: "European machinery",
+    title: "CNC machinery",
     body: "CNC cutting, edge-banding and finishing lines deliver precision and consistency on every panel and joint.",
   },
   {

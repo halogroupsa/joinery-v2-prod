@@ -8,17 +8,17 @@ import { PromisesMarquee } from "@/components/sections/promises-marquee";
 import { DeveloperLogos } from "@/components/sections/developer-logos";
 import { CtaBand } from "@/components/sections/cta-band";
 import { SITE, PRODUCTS, MATERIAL_PROMISES } from "@/lib/site";
-import { socialMeta } from "@/lib/seo";
+import { BUSINESS_SCHEMA, breadcrumbSchema, pageTitle, socialMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About Us | Joinery Factory in Al Quoz, Dubai",
+  title: pageTitle("Joinery Factory in Dubai | Our Al Quoz Workshop"),
   description:
-    "Joinery factory in Al Quoz, Dubai: 15,000 sq.ft. where Joinery.ae designs, manufactures and installs bespoke joinery in-house. Meet the team behind the work.",
+    "Joinery factory in Al Quoz, Dubai: Halo's 15,000 sq.ft. workshop, where our team designs, makes and installs bespoke joinery. Since 1996, 1,200+ projects.",
   alternates: { canonical: `${SITE.url}/about` },
   ...socialMeta({
     key: "about",
     path: "/about",
-    title: "About Joinery.ae — Dubai's In-House Bespoke Joinery Atelier",
+    title: "About Joinery.ae — Halo's Joinery Factory in Al Quoz, Dubai",
     description:
       "Bespoke joinery designed, fabricated and installed entirely in-house from a 15,000 sq.ft. facility in Al Quoz, Dubai.",
   }),
@@ -33,12 +33,12 @@ const VALUES = [
   {
     n: "02",
     title: "Engineered, then crafted",
-    body: "European CNC lines hold the tolerances; our joiners bring the hand-finish. Precision and craft, not one at the expense of the other.",
+    body: "CNC cutting and edge-banding hold the tolerances; our joiners bring the hand-finish. Precision and craft, not one at the expense of the other.",
   },
   {
     n: "03",
     title: "Materials that last",
-    body: "Substrates, edging, finishes and hardware are specified for the intended use. Confirm any required performance documentation and the warranty terms against the selected system.",
+    body: "Substrates, edging, finishes and hardware are specified for the intended use. Kitchens, wardrobes and fitted joinery from our workshop carry a 10-year warranty; general workmanship carries 1 year.",
   },
   {
     n: "04",
@@ -56,14 +56,34 @@ const TIMELINE = [
   { k: "Aftercare & repair", v: "Adjustments, refinishing and maintenance long after handover — for our joinery and for pieces other companies installed." },
 ];
 
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${SITE.url}/about#webpage`,
+      url: `${SITE.url}/about`,
+      name: "Joinery factory in Al Quoz, Dubai",
+      about: { "@id": BUSINESS_SCHEMA["@id"] },
+      inLanguage: "en-AE",
+    },
+    BUSINESS_SCHEMA,
+    breadcrumbSchema([{ name: "About", path: "/about" }]),
+  ],
+};
+
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+      />
       <PageHero
         crumb="About"
         eyebrow="Joinery factory in Al Quoz, Dubai"
         title={<>Owning every step — from drawing to handover.</>}
-        intro="We are a bespoke joinery atelier in Dubai. For more than two decades we have designed, manufactured and installed custom woodwork entirely in-house — never outsourced, never compromised."
+        intro="Joinery.ae is Halo's joinery factory in Al Quoz, Dubai. Halo has been designing, manufacturing and installing custom joinery in Dubai since 1996, with more than 1,200 projects delivered — made in-house, never outsourced."
         image={{ folder: "office_furniture", base: "executive-workspace", alt: "Bespoke executive desk facing a floor-to-ceiling window, made by Joinery.ae in Dubai" }}
       />
 
@@ -112,8 +132,8 @@ export default function AboutPage() {
                 from first sketch to final adjustment.
               </p>
               <p>
-                Our {SITE.facility.toLowerCase()} houses European machinery, a spray and
-                finishing line, and a {SITE.stats.team}-strong team of joiners, finishers and
+                Our {SITE.facility.toLowerCase()} houses CNC and edge-banding machinery, a
+                spray and finishing line, and our own team of joiners, finishers and
                 installers. That vertical integration is the whole point: it is how we hold
                 tolerances, hit dates and keep quality entirely in our own hands.
               </p>
@@ -135,10 +155,10 @@ export default function AboutPage() {
         <div className="container-wide">
           <StatStrip
             stats={[
-              { value: SITE.stats.years, suffix: "+", label: "Years of craft" },
+              { value: SITE.stats.years, suffix: "+", label: "Years in Dubai, since 1996" },
               { value: SITE.stats.projects, suffix: "+", label: "Projects delivered" },
-              { value: SITE.stats.team, suffix: "+", label: "Skilled team" },
-              { value: 15000, label: "Sq.ft. facility" },
+              { value: SITE.warranty.joineryYears, suffix: "-year", label: "Joinery warranty" },
+              { value: SITE.stats.facilitySqft, label: "Sq.ft. joinery factory" },
             ]}
           />
         </div>
@@ -230,8 +250,7 @@ export default function AboutPage() {
             </h2>
             <p className="section-lede reveal mt-5 max-w-md text-paper/70" data-delay="2">
               Agree the substrate, finish and exposure conditions for your project.
-              Performance and warranty coverage depend on the specified materials,
-              fittings and installation, with the terms recorded in writing.
+              {" "}{SITE.warranty.summary}
             </p>
           </div>
           <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">

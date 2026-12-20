@@ -29,7 +29,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
       name: SITE.name,
-      alternateName: SITE.legalName,
+      alternateName: SITE.alternateName,
       url: SITE.url,
       publisher: { "@id": BUSINESS_ID },
       inLanguage: "en-AE",

@@ -5,7 +5,7 @@ const MATERIALS = [
   { icon: Droplets, label: "Moisture exposure", body: "Specify sink units and wet-area details separately. Moisture resistance is not the same as waterproofing." },
   { icon: Flame, label: "Fire performance", body: "Where required, confirm the tested product or assembly and its documentation for that use." },
   { icon: Wrench, label: "Hardware and care", body: "Record the fittings, adjustment needs, cleaning advice and access for maintenance." },
-  { icon: BadgeCheck, label: "Written warranty terms", body: "Confirm the coverage, duration and exclusions for the workmanship and selected components." },
+  { icon: BadgeCheck, label: "10-year joinery warranty", body: "Kitchens, wardrobes and fitted joinery from our workshop carry 10 years; general workmanship carries 1 year, with terms in your contract." },
 ];
 
 export function Materials() {
@@ -18,7 +18,7 @@ export function Materials() {
           <h2 className="reveal mt-5 text-fluid-3xl text-balance" data-delay="1">
             The right specification for the room.
           </h2>
-          <p className="section-lede mt-6 text-ink-soft">Performance depends on the material, finish and installation. Agree these details against your project rather than applying one guarantee to every piece of joinery.</p>
+          <p className="section-lede mt-6 text-ink-soft">Performance depends on the material, finish and installation. Agree these details for your project, and the warranty terms are written into your contract.</p>
         </div>
 
         {/* Hairline grid */}

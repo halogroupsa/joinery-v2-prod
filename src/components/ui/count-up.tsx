@@ -15,17 +15,21 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
+  // Start at the real value so the static HTML (what crawlers and answer engines
+  // read) carries the number, not "0". Only a stat that is still below the fold
+  // when the page loads is reset to 0 and counted up as it scrolls into view.
+  const [display, setDisplay] = useState(value);
   const started = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    if (reduced || el.getBoundingClientRect().top < window.innerHeight) {
       setDisplay(value);
       return;
     }
+    setDisplay(0);
 
     const obs = new IntersectionObserver(
       ([entry]) => {
@@ -50,7 +54,7 @@ export function CountUp({
 
   return (
     <span ref={ref} className={`c-count-up${className ? ` ${className}` : ""}`}>
-      {display}
+      {display.toLocaleString("en-US")}
       {suffix}
     </span>
   );
