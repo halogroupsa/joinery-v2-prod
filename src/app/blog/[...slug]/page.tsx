@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogArchivePage, blogArchiveMetadata } from "@/components/blog-archive-page";
+import { RichText } from "@/components/rich-text";
 import { archivePages, archivePageFromPath } from "@/lib/archive-pagination";
 import { blogPosts } from "@/data/blog-posts";
 import { socialMeta, pageTitle } from "@/lib/seo";
@@ -158,7 +159,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                   <section key={section.id} className="space-y-4 border-b border-rule pb-8 sm:pb-10">
                     <h2 id={section.id} tabIndex={-1} className="scroll-mt-6 text-fluid-2xl leading-tight">{section.heading}</h2>
                     {section.paragraphs.map((paragraph) => (
-                      <p key={paragraph} className="text-md leading-[1.75] text-ink-soft">{paragraph}</p>
+                      <p key={paragraph} className="text-md leading-[1.75] text-ink-soft"><RichText text={paragraph} /></p>
                     ))}
                     {"table" in section && (
                       <table className="w-full table-fixed border border-rule text-left text-sm leading-relaxed">

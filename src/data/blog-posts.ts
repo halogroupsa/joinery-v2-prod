@@ -1,5 +1,113 @@
 export const blogPosts = [
   {
+    slug: "wpc-veneer-solid-wood-internal-doors-dubai",
+    title: "WPC, veneer or solid wood: which internal door suits which room?",
+    metaTitle: "WPC, Veneer or Solid Wood Doors: Which Suits Each Room?",
+    description: "Compare WPC, veneered and solid wood internal doors for Dubai homes: moisture, weight, hardware, finish and repair, with a room-by-room guide.",
+    publishedAt: "2026-12-24",
+    author: "Ansar",
+    image: {
+      folder: "doors",
+      base: "door-04",
+      alt: "White panelled double doors in a glazed entrance hall"
+    },
+    relatedLinks: [
+      {
+        href: "/services/doors",
+        label: "Custom wooden doors made in our Al Quoz workshop"
+      },
+      {
+        href: "/blog/mdf-vs-plywood-cabinets-dubai",
+        label: "MDF, plywood or chipboard: which cabinet board suits a Dubai kitchen?"
+      },
+      {
+        href: "/services/maintenance-repair",
+        label: "Door and joinery repairs in Dubai"
+      },
+      {
+        href: "https://halo.ae/blog/interior-door-replacement-dubai-survey-specification",
+        label: "Halo Interiors’ guide to surveying doors before replacement"
+      }
+    ],
+    sections: [
+      {
+        heading: "The short answer, room by room",
+        paragraphs: [
+          "Use WPC where the door gets wet, such as a bathroom, a laundry or a maid’s bathroom. Use a veneered door for bedrooms, living areas and corridors, where you want real timber grain and a leaf that stays flat. Keep solid wood for the places where weight, carving or a traditional look matter, and where the room is not constantly humid.",
+          "Most homes do not need one answer for every opening. Mixing materials is normal, as long as the colour, handle height and frame detail are agreed together so the doors still look like a set."
+        ],
+        table: {
+          caption: "Which internal door material suits each room",
+          columns: [
+            "Room",
+            "Usually a good fit"
+          ],
+          rows: [
+            [
+              "Bathroom or powder room",
+              "WPC, or a veneered door with every edge sealed if the room is well ventilated"
+            ],
+            [
+              "Laundry and utility",
+              "WPC"
+            ],
+            [
+              "Bedrooms and corridors",
+              "Veneered door with a solid or engineered core"
+            ],
+            [
+              "Living room and majlis",
+              "Veneered door, or solid wood where you want carving or real weight"
+            ],
+            [
+              "Study or media room",
+              "Heavier solid-core door with perimeter seals"
+            ],
+            [
+              "Kitchen",
+              "Veneered or lacquered door with sealed edges, or glazed if you want borrowed light"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "What each door is actually made of",
+        paragraphs: [
+          "WPC stands for wood plastic composite. Wood fibre and plastic are formed together into a board or a hollow panel, then covered with a film, laminate or paint. It does not take up water the way timber does, which is the whole reason people choose it.",
+          "A veneered door has a stable core, often engineered timber or a solid board, with a thin layer of real wood on each face and a matching edge. A solid wood door is built from timber sections, usually as a frame with panels. The panels are left free to move a little, because solid timber swells and shrinks with the air around it."
+        ]
+      },
+      {
+        heading: "Why doors move in a Dubai home",
+        paragraphs: [
+          "It is rarely the outdoor weather on its own. A bathroom door has steam on one side and cold, dry air conditioning on the other. A bedroom in a villa that is shut up for the summer with the AC off goes through weeks of heat and humidity, then dries out quickly when the family returns. Timber reacts to that swing, and a tall leaf shows it first.",
+          "A veneered door on a good core moves less than solid timber, because the layers hold each other flat. It still has a weak point: the edges. Water sitting under the bottom edge of a bathroom door will get into an unsealed core and lift the veneer. Ask for the top and bottom edges to be sealed as well as the sides. They are the ones that get forgotten, because nobody sees them."
+        ]
+      },
+      {
+        heading: "Where WPC falls short",
+        paragraphs: [
+          "WPC is practical, but it has limits. Lower-density boards do not hold screws as firmly as timber, so hinges and locks can work loose on a door that is used all day. Ask whether the leaf has a reinforced section at the hinge and lock positions, and pick up a sample. A flimsy one is easy to feel.",
+          "The surface matters too. A printed film can look convincing in a photo and flat in the room, and a deep scratch is hard to repair invisibly because there is no real wood beneath. A veneered or lacquered door can usually be refinished. Finally, do not assume any of these is a fire door. If a fire rating is needed at an apartment entrance or a kitchen, the complete door set has to be tested and certified for it."
+        ]
+      },
+      {
+        heading: "Compare the whole door set, not just the leaf",
+        paragraphs: [
+          "Two quotes for “a bathroom door” can cover very different things. Check that each one lists the leaf, the frame, the architrave, hinges, lock, handle, seals, finish and fitting. A WPC leaf hung in an old MDF frame that has already swollen at the floor will not solve the problem, so ask what happens to the frame as well.",
+          "Look at the gap at the bottom too. A bathroom without a window relies on that gap for air when the extract fan runs. If you want a tighter door for privacy or noise, ask how the room will get its air instead."
+        ]
+      },
+      {
+        heading: "If the old door swelled, find out why first",
+        paragraphs: [
+          "Before you replace a swollen bathroom door, look at where the damage starts. Swelling along the bottom edge often comes from water pooling at the threshold, and a new door will go the same way if the shower screen or the floor slope is sending water towards it. If the wall or skirting beside the frame is damp as well, have that checked before ordering anything.",
+          "Our workshop makes timber, veneered and lacquered doors to size. If WPC is the sensible choice for a wet room, use it there and match the finish on the doors around it. Send the number of openings, rough sizes, a photo of each side of the existing doors and a note about which rooms get wet. You can see the door types we make on our [custom doors page](/services/doors)."
+        ]
+      }
+    ]
+  },
+  {
     slug: "do-fluted-wall-panels-reduce-echo",
     title: "Do fluted wall panels reduce echo? What actually quietens a room",
     metaTitle: "Do Fluted Wall Panels Reduce Echo? An Acoustic Guide",
@@ -191,7 +299,7 @@ export const blogPosts = [
         heading: "Questions to ask before you approve the quote",
         paragraphs: [
           "Which board and thickness are proposed for the carcass, shelves, back panels and doors? How are cut-outs and exposed edges sealed? Can you see an offcut of the actual board and edge banding? What does the warranty say about water damage, and what care does the workshop expect from you?",
-          "Bring the kitchen or bathroom layout, photos of the room and a note about how the space is used. A busy family kitchen and a rarely used show kitchen deserve different choices, and a good joiner will explain why."
+          "Bring the kitchen or bathroom layout, photos of the room and a note about how the space is used. A busy family kitchen and a rarely used show kitchen deserve different choices, and a good joiner will explain why. The same thinking applies to [internal doors in wet and dry rooms](/blog/wpc-veneer-solid-wood-internal-doors-dubai)."
         ]
       }
     ]
