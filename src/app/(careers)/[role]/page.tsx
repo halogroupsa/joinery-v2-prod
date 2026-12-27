@@ -53,11 +53,12 @@ export default async function JobPage({ params }: Params) {
               style={{ objectPosition: job.imagePosition }}
             />
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-carbon via-carbon/50 to-carbon/45" />
-            <img src="/careers/halo-logo-white.webp" alt="HALO" width={480} height={92} className="h-7 w-auto self-start sm:h-8" />
+            {/* The file has clear space around the mark; the margins line the mark up with the text. */}
+            <img src="/joinery-logo.webp" alt="Joinery.ae" width={800} height={320} className="-ml-3 -mt-4 h-20 w-auto self-start brightness-0 invert sm:-ml-3.5 sm:-mt-5 sm:h-24" />
             <div>
               <p className="text-lg font-semibold text-accent-soft">We&apos;re hiring</p>
               <h1 className="mt-3 max-w-[14ch] text-[clamp(2.4rem,1.6rem+3.4vw,4.25rem)] leading-[1.02] text-paper">{job.title}</h1>
-              <p className="mt-4 text-lg text-paper/85">HALO Group, Dubai</p>
+              <p className="mt-4 text-lg text-paper/85">A HALO Group company in Dubai</p>
               {job.arrangement && (
                 <p className="mt-4 text-md text-paper/85">
                   <strong className="font-semibold text-paper">{job.arrangement.label}.</strong> {job.arrangement.note}
