@@ -23,6 +23,17 @@ const CANONICAL_URL = "https://joinery.ae";
 /** Files that must exist in the export for icons to resolve. */
 const REQUIRED_ASSETS = ["favicon-woodgrain.png", "favicon-woodgrain.ico"];
 
+/**
+ * Meta ad landing pages (src/data/jobs.ts). The one group that must be noindex and
+ * must stay out of the sitemap; every other page must be indexable.
+ */
+const AD_LANDING_PAGES = [
+  "interior-design-draughtsman",
+  "joinery-draughtsman",
+  "joinery-production-manager",
+  "infurnia-designer",
+];
+
 const errors = [];
 const fail = (msg) => errors.push(msg);
 
@@ -88,7 +99,10 @@ async function main() {
         : `${CANONICAL_URL}/${rel.replace(/\\/g, "/").replace(/\.html$/, "")}`;
       if (canonical !== expected) fail(`${rel} canonical (${canonical}) must match its own URL (${expected}).`);
     }
-    if (/<meta name="robots" content="[^"]*(?:noindex|nofollow)/i.test(html)) {
+    const blocksIndexing = /<meta name="robots" content="[^"]*(?:noindex|nofollow)/i.test(html);
+    if (AD_LANDING_PAGES.includes(rel.replace(/\.html$/, ""))) {
+      if (!/<meta name="robots" content="[^"]*noindex/i.test(html)) fail(`${rel} is an ad landing page and must be noindex.`);
+    } else if (blocksIndexing) {
       fail(`${rel} blocks indexing or following links.`);
     }
 
@@ -108,6 +122,14 @@ async function main() {
     if (canonical && ogUrl !== canonical) {
       fail(`${rel} og:url (${ogUrl}) does not match its canonical (${canonical}).`);
     }
+  }
+
+  for (const slug of AD_LANDING_PAGES) {
+    if (!pages.includes(path.join(OUT, `${slug}.html`))) fail(`Ad landing page /${slug} is missing — live ads point at it.`);
+    if (locs.includes(`${CANONICAL_URL}/${slug}`)) fail(`/${slug} is an ad landing page and must not be in the sitemap.`);
+    // The no-JavaScript link to the VAM Voice form, which carries the role.
+    const page = await fs.readFile(path.join(OUT, `${slug}.html`), "utf8").catch(() => "");
+    if (!/links\.halo\.ae\/widget\/form\/\w+\?recruitment_vacancy=\w/.test(page)) fail(`/${slug} has no VAM Voice application form with a role.`);
   }
 
   for (const asset of REQUIRED_ASSETS) {

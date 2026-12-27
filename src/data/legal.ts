@@ -1,4 +1,5 @@
 import { QUOTATION_TERMS, SITE } from "@/lib/site";
+import { HR_EMAIL } from "@/data/jobs";
 
 /**
  * Privacy policy and terms for joinery.ae.
@@ -22,8 +23,8 @@ export interface LegalSection {
 }
 
 const OPERATOR = SITE.parent.name; // HALO Interiors LLC
-export const LEGAL_EFFECTIVE_DATE = "2026-12-20";
-export const LEGAL_EFFECTIVE_LABEL = "20 December 2026";
+export const LEGAL_EFFECTIVE_DATE = "2026-12-27";
+export const LEGAL_EFFECTIVE_LABEL = "27 December 2026";
 
 export const PRIVACY_INTRO: string[] = [
   `${OPERATOR} ("us", "we", or "our") operates the ${SITE.url} website (the "Service"), the website of Halo's joinery workshop in Al Quoz, Dubai.`,
@@ -56,6 +57,14 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     blocks: [
       { type: "p", text: `The enquiry form on this website does not store your details on our servers. It prepares a message that opens in WhatsApp or in your email app, and nothing is sent until you send it there yourself. Messages you send reach us at ${SITE.phone} on WhatsApp or at ${SITE.email}, and we keep them for as long as we need them to quote, deliver and support your project and to meet our legal obligations.` },
       { type: "p", text: "WhatsApp is operated by WhatsApp LLC (Meta), and its own privacy policy applies to messages sent through it." },
+    ],
+  },
+  {
+    id: "job-applications",
+    heading: "Job applications",
+    blocks: [
+      { type: "p", text: "When you apply for a job through this website, we collect your name, email address, phone number and CV, the role you applied for and the advertisement that brought you to the page. We use them only to consider you for work with the Halo group of companies." },
+      { type: "p", text: `Your application is sent to, and stored in, the customer management system we use, which is run by a third-party Service Provider. Only the people involved in hiring may use it. We keep it for as long as we need it to consider you for current or future roles, and you can ask us to delete it at any time by writing to ${HR_EMAIL}.` },
     ],
   },
   {

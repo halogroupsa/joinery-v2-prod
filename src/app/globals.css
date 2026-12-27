@@ -656,6 +656,11 @@ body:has(main > .c-page-hero[data-skip-entrance-animation]) :is(main, .c-header,
   transition: none;
 }
 
+/* Job landing pages (Meta ads) stand alone: no site menu, footer or sales WhatsApp
+   button, and no entrance fade in front of the headline. */
+body:has(.c-job-page) :is(.c-header, .c-footer, .page-floating, .page-mark) { display: none; }
+body:has(.c-job-page) main { animation: none; }
+
 body.is-page-leaving .page-mark {
   opacity: 1;
   transition: opacity 200ms cubic-bezier(0.2, 0.65, 0.3, 1);

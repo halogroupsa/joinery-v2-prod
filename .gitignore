@@ -27,6 +27,7 @@ keywords_planner/*_keywords.json
 
 # cloudflare
 .wrangler/
+.dev.vars
 
 # typescript
 *.tsbuildinfo
@@ -34,3 +35,6 @@ next-env.d.ts
 
 # graphify (derived knowledge graph — rebuilds from src/ at no cost)
 graphify-out/
+
+ad-designs
+Claude outputs

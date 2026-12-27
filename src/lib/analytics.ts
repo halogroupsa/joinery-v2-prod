@@ -82,10 +82,20 @@ export function trackLead(method: LeadMethod, detail: Record<string, unknown> = 
   }
 }
 
-/** Classify a contact link, or return null if it isn't one. */
+/**
+ * A job application reached the CRM. Kept apart from `generate_lead` so applicants
+ * never count as sales leads in Google Ads. The Meta Pixel's SubmitApplication event
+ * is fired from GTM on this event. The role is the only detail sent.
+ */
+export function trackJobApplication(role: string) {
+  pushDataLayer({ event: "job_application_submitted", job_role: role });
+}
+
+/** Classify a contact link, or return null if it isn't one. Only the sales inbox is
+ *  a lead: hr@halo.ae on the job pages is not. */
 export function leadMethodForHref(href: string): LeadMethod | null {
   if (href.startsWith("tel:")) return "phone";
-  if (href.startsWith("mailto:")) return "email";
+  if (href.startsWith(`mailto:${SITE.email}`)) return "email";
   if (href.startsWith(SITE.whatsappUrl)) return "whatsapp";
   return null;
 }
