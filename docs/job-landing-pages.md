@@ -9,6 +9,7 @@
 
 - Copy, titles and slugs: `src/data/jobs.ts`. Photos: `public/careers/` (cropped from `ad-designs/`, which is not in git).
 - The pages are `noindex`, out of the sitemap, and not linked from the site. `scripts/verify-prod-build.mjs` checks all of this.
+- "Employment visa provided" shows where `visaProvided` is true in `src/data/jobs.ts`: every role except the work-from-home Infurnia Designer.
 - They hide the site menu, footer and WhatsApp button, so applicants don't message sales.
 
 ## How an application travels
@@ -26,7 +27,7 @@ No API token, server code or other mail service is involved. The page passes its
 
 **Workflow: HALO RECRUITMENT – Joinery.ae job pages (website).** Starts when that form is submitted. It adds the recruitment tags, assigns the contact to HR HALO Group, adds a card to HALO GROUP – Recruitment (New Application) and emails the alert. Contacts tagged `decopaint`, `joinery` or `halointeriors` keep their owner and are flagged for review.
 
-**Alerts go to halogroupdm@gmail.com for now** (27 Dec 2026). To change that, edit "To Custom Email" in the workflow's two email steps. The alert links to the contact, where HR signs in and downloads the CV from Recruitment CV. The CV field is private, so its merge tag comes out empty in emails.
+**Alerts go to hr@halo.ae** (since 27 Dec 2026). To change that, edit "To Custom Email" in the workflow's two email steps. The alert links to the contact, where HR signs in and downloads the CV from Recruitment CV. The CV field is private, so its merge tag comes out empty in emails.
 
 ## Add a role
 

@@ -59,6 +59,14 @@ export default async function JobPage({ params }: Params) {
               <p className="text-lg font-semibold text-accent-soft">We&apos;re hiring</p>
               <h1 className="mt-3 max-w-[14ch] text-[clamp(2.4rem,1.6rem+3.4vw,4.25rem)] leading-[1.02] text-paper">{job.title}</h1>
               <p className="mt-4 text-lg text-paper/85">A HALO Group company in Dubai</p>
+              {job.visaProvided && (
+                <p className="mt-4 flex items-center gap-2.5 text-lg font-semibold text-paper">
+                  <svg aria-hidden viewBox="0 0 20 20" className="h-5 w-5 shrink-0 text-accent-soft" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m4 10.5 4 4 8-9" />
+                  </svg>
+                  Employment visa provided
+                </p>
+              )}
               {job.arrangement && (
                 <p className="mt-4 text-md text-paper/85">
                   <strong className="font-semibold text-paper">{job.arrangement.label}.</strong> {job.arrangement.note}

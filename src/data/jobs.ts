@@ -16,6 +16,8 @@ export interface Job {
   description: string;
   sections: { heading: string; text?: string; items?: string[] }[];
   portfolioRequired: boolean;
+  /** Shows "Employment visa provided". Not for the work-from-home role. */
+  visaProvided: boolean;
   imageAlt: string;
   /** object-position for the hero crop. */
   imagePosition: string;
@@ -34,6 +36,7 @@ export const JOBS: Job[] = [
       { heading: "Additional information", text: "Experience in luxury residential interiors and bespoke joinery preferred. Portfolio required." },
     ],
     portfolioRequired: true,
+    visaProvided: true,
     imageAlt: "Cabinet elevation drawing open on a workstation in Halo's drawing office",
     imagePosition: "35% 70%",
   },
@@ -49,6 +52,7 @@ export const JOBS: Job[] = [
       { heading: "Additional information", text: "Experience in luxury residential joinery, bespoke furniture and factory operations preferred. Technical drawing portfolio required." },
     ],
     portfolioRequired: true,
+    visaProvided: true,
     imageAlt: "Two Halo joiners reviewing a drawing on the workshop bench",
     imagePosition: "50% 45%",
   },
@@ -64,6 +68,7 @@ export const JOBS: Job[] = [
       { heading: "Additional information", text: "Proven experience in luxury residential joinery and bespoke furniture manufacturing. Knowledge of ERP systems, production automation, capacity planning and performance monitoring is highly preferred." },
     ],
     portfolioRequired: false,
+    visaProvided: true,
     imageAlt: "Halo joiners bending a wood veneer sheet in the Al Quoz workshop",
     imagePosition: "50% 35%",
   },
@@ -79,6 +84,7 @@ export const JOBS: Job[] = [
       },
     ],
     portfolioRequired: false,
+    visaProvided: false,
     imageAlt: "Walk-in wardrobe with lit glass-front cabinets, made by Halo",
     imagePosition: "50% 60%",
   },
